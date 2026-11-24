@@ -11,8 +11,8 @@ import javax.swing.*;
  */
 
 /*Ventana para que un cliente nuevo se registre.
- * Se abre con el boton Registrar del inicio de sesion. Al guardar, el usuario se agrega
- * a PuntoDeVenta.listaUsuarios y ya puede iniciar sesion.
+ * Se abre con el boton Registrar del inicio de sesion. Al guardar se crea un Cliente,
+ * se agrega a PuntoDeVenta.listaUsuarios y ya puede iniciar sesion.
  * El diseño esta en Registro.form (hecho con la paleta de NetBeans).
  *
  * Componentes que se usan en el codigo:
@@ -144,7 +144,8 @@ public class Registro extends javax.swing.JFrame {
             }
         }
 
-        PuntoDeVenta.listaUsuarios.add(new Usuario(id, contraseña, nombre));
+        //Los que se registran siempre son clientes; el administrador ya viene en los datos de ejemplo
+        PuntoDeVenta.listaUsuarios.add(new Cliente(id, contraseña, nombre));
         JOptionPane.showMessageDialog(this, "Registro exitoso, ya puedes iniciar sesión");
         this.dispose(); //Se cierra el registro y se queda la ventana de inicio de sesion
     }//GEN-LAST:event_btnGuardarActionPerformed

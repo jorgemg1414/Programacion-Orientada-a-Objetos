@@ -12,7 +12,7 @@ import java.util.*;
  */
 
 /*Clase principal del Punto de Venta: aqui empieza el programa porque tiene el main.
- * Tambien es la "clase de prueba" que pide la tarea.
+ * Tambien es la "clase de prueba" que pide la tarea, por eso aqui esta procesarPago().
  *
  * Aqui se guardan las listas con los datos del sistema. Son static para que todas
  * las ventanas usen la misma lista sin tener que pasarsela de una ventana a otra
@@ -21,8 +21,12 @@ import java.util.*;
  */
 public class PuntoDeVenta {
 
-    //Lista con todos los usuarios que pueden iniciar sesion
+    //Todos los usuarios que pueden iniciar sesion. Como la lista es de tipo Usuario,
+    //guarda Administradores y Clientes juntos (polimorfismo)
     static ArrayList<Usuario> listaUsuarios = new ArrayList<>();
+
+    //Inventario de la tienda: todos los productos dados de alta
+    static ArrayList<Producto> listaProductos = new ArrayList<>();
 
     public static void main(String[] args) {
         /*Este bloque del tema Nimbus lo genera NetBeans en el main de cada JFrame.
@@ -52,8 +56,28 @@ public class PuntoDeVenta {
         java.awt.EventQueue.invokeLater(() -> new J_InicioSesion().setVisible(true));
     }
 
-    //Usuarios que ya existen al abrir el programa, para poder entrar sin registrarse
+    /*Procesa cualquier forma de pago (este es el metodo que pide la tarea).
+     * El parametro es de tipo Pago, pero lo que llega en realidad es un PagoTarjeta,
+     * un PagoPayPal o un PagoEfectivo. Este metodo no sabe cual de los tres es: solo llama
+     * a realizarPago() y Java ejecuta la version del hijo que llego (polimorfismo).
+     * Regresa true si el pago se aprobo.
+     */
+    static boolean procesarPago(Pago pago) {
+        return pago.realizarPago();
+    }
+
+    //Datos que ya existen al abrir el programa, para poder probarlo sin capturar todo
     static void cargarDatosDeEjemplo() {
-        listaUsuarios.add(new Usuario("admin", "1234", "Administrador"));
+        //Usuarios: un administrador y un cliente de prueba
+        listaUsuarios.add(new Administrador("admin", "1234", "Administrador"));
+        listaUsuarios.add(new Cliente("cliente", "1234", "Cliente de prueba"));
+
+        //Productos: codigo, nombre, precio y existencias
+        listaProductos.add(new Producto("P01", "Refresco 600 ml", 18.50, 24));
+        listaProductos.add(new Producto("P02", "Papas fritas 45 g", 17.00, 30));
+        listaProductos.add(new Producto("P03", "Galletas de chocolate", 15.00, 20));
+        listaProductos.add(new Producto("P04", "Agua natural 1 L", 12.00, 40));
+        listaProductos.add(new Producto("P05", "Leche entera 1 L", 28.50, 15));
+        listaProductos.add(new Producto("P06", "Pan de caja grande", 45.00, 10));
     }
 }

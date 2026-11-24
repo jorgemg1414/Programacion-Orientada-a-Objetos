@@ -9,21 +9,30 @@ package com.mycompany.puntodeventa;
  * @author jorge
  */
 
-//Representa a una persona que puede iniciar sesion en el Punto de Venta.
-//Los objetos se guardan en PuntoDeVenta.listaUsuarios.
-public class Usuario {
+/*Clase BASE (o padre) de todas las personas que pueden iniciar sesion.
+ * Es abstracta: no se puede hacer new Usuario(...), solo new Administrador(...)
+ * o new Cliente(...). Los dos tipos se guardan juntos en PuntoDeVenta.listaUsuarios.
+ */
+public abstract class Usuario {
 
-    //private: solo esta clase los puede cambiar, las demas los leen con los getters
+    //private: solo esta clase los puede cambiar; las demas (incluidas las hijas) los leen con los getters
     private String id;         //Usuario con el que se inicia sesion, ej. "admin"
     private String contraseña; //Contraseña para entrar
     private String nombre;     //Nombre de la persona, se usa para saludarla
 
-    //Constructor: se manda a llamar con new Usuario("admin", "1234", "Administrador")
+    //Constructor: las clases hijas lo mandan a llamar con super(id, contraseña, nombre)
     public Usuario(String id, String contraseña, String nombre) {
         this.id = id;
         this.contraseña = contraseña;
         this.nombre = nombre;
     }
+
+    /*Metodo abstracto: aqui solo se declara, sin cuerpo.
+     * Cada clase hija esta OBLIGADA a escribir su propia version con @Override:
+     * el Administrador abre su ventana y el Cliente abre la tienda.
+     * Asi el inicio de sesion solo llama usuario.abrirMenu() sin preguntar de que tipo es (polimorfismo).
+     */
+    public abstract void abrirMenu();
 
     /*Getters*/
     public String getId() {

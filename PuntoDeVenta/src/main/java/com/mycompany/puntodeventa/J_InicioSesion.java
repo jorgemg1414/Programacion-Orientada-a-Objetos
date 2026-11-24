@@ -141,8 +141,9 @@ public class J_InicioSesion extends javax.swing.JFrame {
                 JOptionPane.showMessageDialog(this, "Usuario o contraseña incorrectos");
                 txtContraseña.setText(""); //Se borra la contraseña para que la vuelva a escribir
             } else {
-                //Por ahora solo saluda; despues aqui se abre la ventana del administrador o del cliente
-                JOptionPane.showMessageDialog(this, "Bienvenido " + encontrado.getNombre());
+                //Polimorfismo: abrirMenu() hace algo distinto si encontrado es un Administrador o un Cliente.
+                //Esta ventana no necesita saber cual de los dos es.
+                encontrado.abrirMenu();
             }
         }
     }//GEN-LAST:event_btnIngresarActionPerformed
