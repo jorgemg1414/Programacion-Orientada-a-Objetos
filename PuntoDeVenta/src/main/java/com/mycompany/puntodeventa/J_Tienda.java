@@ -25,7 +25,7 @@ import javax.swing.table.DefaultTableModel;
  *   tblCesta        -> tabla con lo que lleva en la cesta (dentro de jScrollPane2)
  *   btnQuitar       -> quita de la cesta el renglon seleccionado
  *   lblTotal        -> total a pagar de la cesta
- *   btnPagar        -> va a pagar lo que hay en la cesta
+ *   btnPagar        -> abre la ventana de pago (J_Pago)
  *   btnCerrarSesion -> regresa al inicio de sesion
  * Los jLabel son solo los textos fijos de la ventana.
  */
@@ -272,16 +272,19 @@ public class J_Tienda extends javax.swing.JFrame {
         mostrarCesta();
     }//GEN-LAST:event_btnQuitarActionPerformed
 
-    //Boton Pagar: revisa que la cesta tenga algo y va a pagar
+    //Boton Pagar: revisa que la cesta tenga algo y abre la ventana de pago
     private void btnPagarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPagarActionPerformed
         if (cliente.getCesta().estaVacia()) {
             JOptionPane.showMessageDialog(this, "Tu cesta está vacía, agrega productos antes de pagar");
             return;
         }
 
-        //Por ahora solo muestra el total; cuando exista la ventana J_Pago, aqui se va a abrir
-        JOptionPane.showMessageDialog(this, "Total a pagar: $" + String.format("%.2f", cliente.getCesta().getTotal())
-                + "\nLa ventana de pago se agrega en la siguiente fase");
+        //J_Pago es modal: el programa se queda esperando en esta linea hasta que se cierre
+        new J_Pago(this, cliente).setVisible(true);
+
+        //Ya se pago o se cancelo. Se vuelven a llenar las tablas: si se pago, bajan las
+        //existencias y la cesta queda vacia
+        actualizarTablas();
     }//GEN-LAST:event_btnPagarActionPerformed
 
     //Boton Cerrar sesion: vacia la cesta, abre otra vez el inicio de sesion y cierra esta ventana
@@ -293,8 +296,8 @@ public class J_Tienda extends javax.swing.JFrame {
         this.dispose();
     }//GEN-LAST:event_btnCerrarSesionActionPerformed
 
-    //Vuelve a llenar las dos tablas y el total
-    void actualizarTablas() {
+    //Vuelve a llenar las dos tablas y el total. Se usa al abrir la tienda y despues de pagar
+    private void actualizarTablas() {
         mostrarProductos();
         mostrarCesta();
     }
