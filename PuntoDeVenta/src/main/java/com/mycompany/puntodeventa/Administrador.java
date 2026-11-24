@@ -4,8 +4,6 @@
  */
 package com.mycompany.puntodeventa;
 
-import javax.swing.JOptionPane;
-
 /**
  *
  * @author jorge
@@ -21,11 +19,11 @@ public class Administrador extends Usuario {
         super(id, contraseña, nombre);
     }
 
-    //Se SOBRESCRIBE el metodo abstracto del padre con la version del administrador
+    //Se SOBRESCRIBE el metodo abstracto del padre con la version del administrador:
+    //abre la ventana del administrador. this es este mismo objeto; se le pasa a la ventana
+    //para que muestre el nombre de quien entro
     @Override
     public void abrirMenu() {
-        //Por ahora solo avisa que entro como administrador; cuando exista la ventana
-        //J_Administrador, aqui se va a abrir
-        JOptionPane.showMessageDialog(null, "Bienvenido " + getNombre() + "\nEntraste como administrador");
+        new J_Administrador(this).setVisible(true);
     }
 }

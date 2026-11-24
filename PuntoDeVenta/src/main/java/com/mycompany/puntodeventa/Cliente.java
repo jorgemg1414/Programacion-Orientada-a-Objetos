@@ -28,9 +28,10 @@ public class Cliente extends Usuario {
     //Se SOBRESCRIBE el metodo abstracto del padre con la version del cliente
     @Override
     public void abrirMenu() {
-        //Por ahora solo avisa que entro como cliente; cuando exista la ventana
-        //J_Tienda, aqui se va a abrir
+        //Por ahora solo avisa que entro como cliente y regresa al inicio de sesion;
+        //cuando exista la ventana J_Tienda, aqui se va a abrir
         JOptionPane.showMessageDialog(null, "Bienvenido " + getNombre() + "\nEntraste como cliente");
+        new J_InicioSesion().setVisible(true);
     }
 
     public Cesta getCesta() {
