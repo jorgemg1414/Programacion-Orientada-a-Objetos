@@ -4,8 +4,6 @@
  */
 package com.mycompany.puntodeventa;
 
-import javax.swing.JOptionPane;
-
 /**
  *
  * @author jorge
@@ -25,13 +23,11 @@ public class Cliente extends Usuario {
         this.cesta = new Cesta(); //La cesta empieza vacia
     }
 
-    //Se SOBRESCRIBE el metodo abstracto del padre con la version del cliente
+    //Se SOBRESCRIBE el metodo abstracto del padre con la version del cliente:
+    //abre la tienda y le pasa este mismo objeto (this) para que trabaje con su cesta
     @Override
     public void abrirMenu() {
-        //Por ahora solo avisa que entro como cliente y regresa al inicio de sesion;
-        //cuando exista la ventana J_Tienda, aqui se va a abrir
-        JOptionPane.showMessageDialog(null, "Bienvenido " + getNombre() + "\nEntraste como cliente");
-        new J_InicioSesion().setVisible(true);
+        new J_Tienda(this).setVisible(true);
     }
 
     public Cesta getCesta() {
