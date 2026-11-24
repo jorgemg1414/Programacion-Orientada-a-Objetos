@@ -31,19 +31,23 @@ public class Producto {
         this.existencias = this.existencias - cantidad;
     }
 
-    /*Getters*/
+    /*Getters: regresan el valor de los atributos (son private, por eso se necesitan)*/
+    //Regresa el codigo del producto
     public String getCodigo() {
         return codigo;
     }
 
+    //Regresa el nombre del producto
     public String getNombre() {
         return nombre;
     }
 
+    //Regresa el precio de una pieza
     public double getPrecio() {
         return precio;
     }
 
+    //Regresa cuantas piezas hay en el inventario
     public int getExistencias() {
         return existencias;
     }

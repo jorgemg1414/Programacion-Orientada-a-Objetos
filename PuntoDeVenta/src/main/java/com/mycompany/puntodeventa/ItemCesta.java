@@ -32,11 +32,13 @@ public class ItemCesta {
         this.cantidad = this.cantidad + cantidad;
     }
 
-    /*Getters*/
+    /*Getters: regresan el valor de los atributos (son private, por eso se necesitan)*/
+    //Regresa el producto de este renglon
     public Producto getProducto() {
         return producto;
     }
 
+    //Regresa cuantas piezas lleva de ese producto
     public int getCantidad() {
         return cantidad;
     }

@@ -15,7 +15,8 @@ import javax.swing.table.DefaultTableModel;
 
 /*Ventana de la tienda. Se abre cuando inicia sesion un Cliente.
  * Aqui el cliente ve los productos, los agrega a su cesta, los quita y va a pagar.
- * El diseño esta en J_Tienda.form (hecho con la paleta de NetBeans).
+ * El diseño esta en J_Tienda.form (hecho con la paleta de NetBeans). Con ese archivo NetBeans
+ * genera solo initComponents() y la lista de variables del final, por eso no se editan a mano.
  *
  * Componentes que se usan en el codigo:
  *   lblSesion       -> muestra el nombre del cliente que entro

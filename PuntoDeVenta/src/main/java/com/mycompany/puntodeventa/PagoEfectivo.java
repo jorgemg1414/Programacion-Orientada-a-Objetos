@@ -39,6 +39,7 @@ public class PagoEfectivo extends Pago {
         return true;
     }
 
+    //Regresa el cambio que se le da al cliente (vale 0 hasta que el pago se aprueba)
     public double getCambio() {
         return cambio;
     }

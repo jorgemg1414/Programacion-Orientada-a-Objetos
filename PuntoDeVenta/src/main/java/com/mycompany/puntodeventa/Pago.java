@@ -35,11 +35,13 @@ public abstract class Pago {
      */
     public abstract boolean realizarPago();
 
-    /*Getters*/
+    /*Getters: los usan las clases que no son hijas, como la ventana de pago*/
+    //Regresa el total que se cobra
     public double getMonto() {
         return monto;
     }
 
+    //Regresa el comprobante (si se aprobo) o el motivo del rechazo; se llena en realizarPago()
     public String getMensaje() {
         return mensaje;
     }

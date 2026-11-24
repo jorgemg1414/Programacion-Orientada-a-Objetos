@@ -28,6 +28,7 @@ public class PuntoDeVenta {
     //Inventario de la tienda: todos los productos dados de alta
     static ArrayList<Producto> listaProductos = new ArrayList<>();
 
+    //Aqui empieza el programa: pone el tema Nimbus, carga los datos de ejemplo y abre el inicio de sesion
     public static void main(String[] args) {
         /*Este bloque del tema Nimbus lo genera NetBeans en el main de cada JFrame.
          * Lo pase aqui porque el programa empieza en esta clase: si se queda en el main

@@ -34,15 +34,18 @@ public abstract class Usuario {
      */
     public abstract void abrirMenu();
 
-    /*Getters*/
+    /*Getters: regresan el valor de los atributos (son private, por eso se necesitan)*/
+    //Regresa el usuario con el que se inicia sesion
     public String getId() {
         return id;
     }
 
+    //Regresa la contraseña; el inicio de sesion la usa para compararla con la que se escribio
     public String getContraseña() {
         return contraseña;
     }
 
+    //Regresa el nombre de la persona
     public String getNombre() {
         return nombre;
     }

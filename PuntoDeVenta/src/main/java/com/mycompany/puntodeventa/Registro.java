@@ -13,7 +13,8 @@ import javax.swing.*;
 /*Ventana para que un cliente nuevo se registre.
  * Se abre con el boton Registrar del inicio de sesion. Al guardar se crea un Cliente,
  * se agrega a PuntoDeVenta.listaUsuarios y ya puede iniciar sesion.
- * El diseño esta en Registro.form (hecho con la paleta de NetBeans).
+ * El diseño esta en Registro.form (hecho con la paleta de NetBeans). Con ese archivo NetBeans
+ * genera solo initComponents() y la lista de variables del final, por eso no se editan a mano.
  *
  * Componentes que se usan en el codigo:
  *   txtUsuario    -> usuario (id) con el que va a iniciar sesion
@@ -27,6 +28,7 @@ public class Registro extends javax.swing.JFrame {
     /**
      * Creates new form Registro
      */
+    //Constructor: initComponents() crea y acomoda los componentes que se dibujaron en el .form
     public Registro() {
         initComponents();
         //Al presionar Enter se oprime el boton Guardar

@@ -28,6 +28,7 @@ public class J_InicioSesion extends javax.swing.JFrame {
     /**
      * Creates new form J_InicioSesion
      */
+    //Constructor: initComponents() crea y acomoda los componentes que se dibujaron en el .form
     public J_InicioSesion() {
         initComponents();
         //Al presionar Enter se oprime el boton Ingresar

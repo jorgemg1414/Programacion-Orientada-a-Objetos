@@ -30,6 +30,7 @@ public class Cliente extends Usuario {
         new J_Tienda(this).setVisible(true);
     }
 
+    //Regresa la cesta de este cliente; la tienda y la ventana de pago trabajan con ella
     public Cesta getCesta() {
         return cesta;
     }

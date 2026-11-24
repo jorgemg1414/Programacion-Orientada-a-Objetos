@@ -16,7 +16,8 @@ import javax.swing.JOptionPane;
  * cambia la cesta a la mitad del pago.
  * El cliente elige Tarjeta, PayPal o Efectivo, se arma el objeto de ese tipo de pago
  * y se manda a PuntoDeVenta.procesarPago() (polimorfismo).
- * El diseño esta en J_Pago.form (hecho con la paleta de NetBeans).
+ * El diseño esta en J_Pago.form (hecho con la paleta de NetBeans). Con ese archivo NetBeans
+ * genera solo initComponents() y la lista de variables del final, por eso no se editan a mano.
  *
  * Componentes que se usan en el codigo:
  *   lblTotal         -> total a pagar
@@ -200,15 +201,17 @@ public class J_Pago extends javax.swing.JDialog {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    //Al elegir una forma de pago se activan sus cajas de texto
+    //Al elegir Tarjeta se activan las cajas de la tarjeta
     private void rbTarjetaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_rbTarjetaActionPerformed
         activarCampos();
     }//GEN-LAST:event_rbTarjetaActionPerformed
 
+    //Al elegir PayPal se activa la caja del correo
     private void rbPayPalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_rbPayPalActionPerformed
         activarCampos();
     }//GEN-LAST:event_rbPayPalActionPerformed
 
+    //Al elegir Efectivo se activa la caja del efectivo recibido
     private void rbEfectivoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_rbEfectivoActionPerformed
         activarCampos();
     }//GEN-LAST:event_rbEfectivoActionPerformed

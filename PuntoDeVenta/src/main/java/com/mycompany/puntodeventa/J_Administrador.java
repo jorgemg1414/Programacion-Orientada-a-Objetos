@@ -14,7 +14,8 @@ import javax.swing.table.DefaultTableModel;
 
 /*Ventana del administrador. Se abre cuando inicia sesion un Administrador.
  * Aqui se dan de alta productos nuevos y se ve el inventario completo (productos y existencias).
- * El diseño esta en J_Administrador.form (hecho con la paleta de NetBeans).
+ * El diseño esta en J_Administrador.form (hecho con la paleta de NetBeans). Con ese archivo NetBeans
+ * genera solo initComponents() y la lista de variables del final, por eso no se editan a mano.
  *
  * Componentes que se usan en el codigo:
  *   lblSesion       -> muestra el nombre del administrador que entro
