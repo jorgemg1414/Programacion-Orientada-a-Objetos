@@ -40,6 +40,24 @@ public class Producto {
         this.vendidos = this.vendidos + cantidad;
     }
 
+    //Suma piezas al inventario cuando el administrador resurte el producto
+    public void agregarExistencias(int cantidad) {
+        this.existencias = this.existencias + cantidad;
+    }
+
+    /*Regresa como esta el producto en el inventario, para la columna Estado del administrador:
+     * "Agotado" si ya no hay piezas, "Por agotarse" si quedan 5 o menos y "Disponible" si hay mas.
+     */
+    public String getEstado() {
+        if (existencias == 0) {
+            return "Agotado";
+        } else if (existencias <= 5) {
+            return "Por agotarse";
+        } else {
+            return "Disponible";
+        }
+    }
+
     /*Getters: regresan el valor de los atributos (son private, por eso se necesitan)*/
     //Regresa el codigo del producto
     public String getCodigo() {

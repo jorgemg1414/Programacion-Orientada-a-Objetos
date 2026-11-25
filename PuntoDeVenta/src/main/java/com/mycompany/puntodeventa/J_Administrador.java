@@ -5,6 +5,7 @@
 package com.mycompany.puntodeventa;
 
 import javax.swing.JOptionPane;
+import javax.swing.ListSelectionModel;
 import javax.swing.table.DefaultTableModel;
 
 /**
@@ -13,7 +14,8 @@ import javax.swing.table.DefaultTableModel;
  */
 
 /*Ventana del administrador. Se abre cuando inicia sesion un Administrador.
- * Aqui se dan de alta productos nuevos y se ve el inventario completo (productos y existencias).
+ * Aqui se dan de alta productos nuevos, se ve el inventario completo (productos, existencias y estado)
+ * y se resurten o eliminan productos. Al abrirse avisa si hay productos por agotarse.
  * El diseño esta en J_Administrador.form (hecho con la paleta de NetBeans). Con ese archivo NetBeans
  * genera solo initComponents() y la lista de variables del final, por eso no se editan a mano.
  *
@@ -25,7 +27,10 @@ import javax.swing.table.DefaultTableModel;
  *   txtExistencias  -> cuantas piezas hay
  *   btnAgregar      -> valida los datos y agrega el producto al inventario
  *   tblInventario   -> tabla con todos los productos (va dentro de jScrollPane1 para poder bajar)
- *   barraMenu       -> barra de menus de arriba (igual que la de mavenproject1). Tiene:
+ *   txtPiezas       -> cuantas piezas se van a agregar al resurtir
+ *   btnResurtir     -> suma esas piezas al producto seleccionado en la tabla
+ *   btnEliminar     -> quita del inventario el producto seleccionado en la tabla
+ *   barraMenu      -> barra de menus de arriba (igual que la de mavenproject1). Tiene:
  *                        menuReportes > itemReporteVentas -> abre el reporte de ventas (J_ReporteVentas)
  *                        menuUsuarios > itemUsuarios      -> abre la ventana de usuarios (J_Usuarios)
  *                        menuSesion > itemCerrarSesion    -> regresa al inicio de sesion
@@ -45,6 +50,8 @@ public class J_Administrador extends javax.swing.JFrame {
         initComponents();
         this.admin = admin;
         lblSesion.setText("Sesión: " + admin.getNombre());
+        //En la tabla solo se puede seleccionar un renglon a la vez (igual que en la tienda)
+        tblInventario.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         //Al presionar Enter se oprime el boton Agregar producto
         getRootPane().setDefaultButton(btnAgregar);
         //Al abrir la ventana se llena la tabla con el inventario
@@ -84,10 +91,19 @@ public class J_Administrador extends javax.swing.JFrame {
         jLabel7 = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
         tblInventario = new javax.swing.JTable();
+        jLabel8 = new javax.swing.JLabel();
+        txtPiezas = new javax.swing.JTextField();
+        btnResurtir = new javax.swing.JButton();
+        btnEliminar = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Punto de Venta - Administrador");
         setResizable(false);
+        addWindowListener(new java.awt.event.WindowAdapter() {
+            public void windowOpened(java.awt.event.WindowEvent evt) {
+                formWindowOpened(evt);
+            }
+        });
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jLabel1.setText("Panel del administrador");
@@ -116,11 +132,11 @@ public class J_Administrador extends javax.swing.JFrame {
 
             },
             new String [] {
-                "Código", "Nombre", "Precio", "Existencias"
+                "Código", "Nombre", "Precio", "Existencias", "Estado"
             }
         ) {
             boolean[] canEdit = new boolean [] {
-                false, false, false, false
+                false, false, false, false, false
             };
 
             public boolean isCellEditable(int rowIndex, int columnIndex) {
@@ -129,11 +145,22 @@ public class J_Administrador extends javax.swing.JFrame {
         });
         jScrollPane1.setViewportView(tblInventario);
         if (tblInventario.getColumnModel().getColumnCount() > 0) {
-            tblInventario.getColumnModel().getColumn(0).setPreferredWidth(65);
-            tblInventario.getColumnModel().getColumn(1).setPreferredWidth(180);
-            tblInventario.getColumnModel().getColumn(2).setPreferredWidth(75);
-            tblInventario.getColumnModel().getColumn(3).setPreferredWidth(100);
+            tblInventario.getColumnModel().getColumn(0).setPreferredWidth(55);
+            tblInventario.getColumnModel().getColumn(1).setPreferredWidth(160);
+            tblInventario.getColumnModel().getColumn(2).setPreferredWidth(70);
+            tblInventario.getColumnModel().getColumn(3).setPreferredWidth(80);
+            tblInventario.getColumnModel().getColumn(4).setPreferredWidth(95);
         }
+
+        jLabel8.setText("Piezas");
+
+        txtPiezas.addActionListener(this::txtPiezasActionPerformed);
+
+        btnResurtir.setText("Resurtir");
+        btnResurtir.addActionListener(this::btnResurtirActionPerformed);
+
+        btnEliminar.setText("Eliminar producto");
+        btnEliminar.addActionListener(this::btnEliminarActionPerformed);
 
         menuReportes.setText("Reportes");
 
@@ -196,7 +223,15 @@ public class J_Administrador extends javax.swing.JFrame {
                         .addGap(25, 25, 25)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jLabel7)
-                            .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 420, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                            .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 460, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(jLabel8)
+                                .addGap(10, 10, 10)
+                                .addComponent(txtPiezas, javax.swing.GroupLayout.PREFERRED_SIZE, 60, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(10, 10, 10)
+                                .addComponent(btnResurtir)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(btnEliminar)))))
                 .addGap(20, 20, 20))
         );
         layout.setVerticalGroup(
@@ -231,7 +266,13 @@ public class J_Administrador extends javax.swing.JFrame {
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(jLabel7)
                         .addGap(12, 12, 12)
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 220, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 220, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(12, 12, 12)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel8)
+                            .addComponent(txtPiezas, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnResurtir)
+                            .addComponent(btnEliminar))))
                 .addGap(20, 20, 20))
         );
 
@@ -297,6 +338,73 @@ public class J_Administrador extends javax.swing.JFrame {
         JOptionPane.showMessageDialog(this, "Producto agregado al inventario");
     }//GEN-LAST:event_btnAgregarActionPerformed
 
+    //Boton Resurtir: suma piezas al producto seleccionado en la tabla
+    private void btnResurtirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnResurtirActionPerformed
+        //getSelectedRow() regresa el numero del renglon seleccionado, o -1 si no hay ninguno
+        int fila = tblInventario.getSelectedRow();
+        if (fila == -1) {
+            JOptionPane.showMessageDialog(this, "Selecciona en la tabla el producto que quieres resurtir");
+            return;
+        }
+
+        //Igual que en el alta: si escribe letras, parseInt lanza NumberFormatException y se avisa
+        int piezas;
+        try {
+            piezas = Integer.parseInt(txtPiezas.getText().trim());
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this, "Las piezas deben ser un número entero, por ejemplo 10");
+            return;
+        }
+
+        if (piezas <= 0) {
+            JOptionPane.showMessageDialog(this, "Las piezas deben ser mayores a 0");
+            return;
+        }
+
+        //Los renglones de la tabla estan en el mismo orden que listaProductos,
+        //asi que el renglon seleccionado es la posicion del producto en la lista
+        Producto producto = PuntoDeVenta.listaProductos.get(fila);
+        producto.agregarExistencias(piezas);
+        mostrarInventario(); //Se vuelve a llenar la tabla para que se vean las existencias nuevas
+        txtPiezas.setText("");
+        JOptionPane.showMessageDialog(this, "Se agregaron " + piezas + " piezas de " + producto.getNombre()
+                + "\nAhora hay " + producto.getExistencias() + " en existencia");
+    }//GEN-LAST:event_btnResurtirActionPerformed
+
+    //Al presionar Enter en la caja de piezas se resurte, como si se oprimiera el boton Resurtir.
+    //(sin esto, Enter oprimiria el boton Agregar producto, que es el boton por defecto de la ventana)
+    private void txtPiezasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtPiezasActionPerformed
+        btnResurtir.doClick(); //doClick() oprime el boton desde el codigo
+    }//GEN-LAST:event_txtPiezasActionPerformed
+
+    //Boton Eliminar producto: quita del inventario el producto seleccionado en la tabla
+    private void btnEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEliminarActionPerformed
+        int fila = tblInventario.getSelectedRow();
+        if (fila == -1) {
+            JOptionPane.showMessageDialog(this, "Selecciona en la tabla el producto que quieres eliminar");
+            return;
+        }
+
+        Producto producto = PuntoDeVenta.listaProductos.get(fila);
+
+        //showConfirmDialog pregunta Si o No y regresa el boton que se oprimio
+        int respuesta = JOptionPane.showConfirmDialog(this,
+                "¿Seguro que quieres eliminar " + producto.getNombre() + " del inventario?",
+                "Eliminar producto", JOptionPane.YES_NO_OPTION);
+
+        if (respuesta == JOptionPane.YES_OPTION) {
+            //remove(fila) quita de la lista el producto que esta en esa posicion.
+            //Las ventas que ya se hicieron no cambian, porque cada Venta guardo su propio total
+            PuntoDeVenta.listaProductos.remove(fila);
+            mostrarInventario();
+        }
+    }//GEN-LAST:event_btnEliminarActionPerformed
+
+    //Se ejecuta una sola vez, cuando la ventana se termina de abrir: avisa si hay productos por agotarse
+    private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
+        avisarExistenciasBajas();
+    }//GEN-LAST:event_formWindowOpened
+
     //Menu Reportes > Reporte de ventas: abre la ventana con todas las ventas y su resumen
     private void itemReporteVentasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itemReporteVentasActionPerformed
         //J_ReporteVentas es modal: esta ventana se queda esperando hasta que se cierre el reporte
@@ -334,8 +442,30 @@ public class J_Administrador extends javax.swing.JFrame {
                 contenedor.getCodigo(),
                 contenedor.getNombre(),
                 "$" + String.format("%.2f", contenedor.getPrecio()),
-                contenedor.getExistencias()
+                contenedor.getExistencias(),
+                contenedor.getEstado() //"Disponible", "Por agotarse" o "Agotado"
             });
+        }
+    }
+
+    //Junta en un solo mensaje los productos con 5 piezas o menos y lo muestra.
+    //Si todos tienen suficientes piezas no muestra nada
+    private void avisarExistenciasBajas() {
+        String lista = "";
+
+        for (int i = 0; i < PuntoDeVenta.listaProductos.size(); i++) {
+            Producto contenedor = PuntoDeVenta.listaProductos.get(i);
+
+            //getEstado() dice "Disponible" cuando hay mas de 5 piezas; los demas se agregan al aviso
+            if (!contenedor.getEstado().equals("Disponible")) {
+                lista = lista + "\n- " + contenedor.getNombre() + ": " + contenedor.getExistencias() + " piezas";
+            }
+        }
+
+        //Si la lista se quedo vacia es que ningun producto se esta acabando
+        if (!lista.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Estos productos se están acabando, hay que resurtirlos:" + lista,
+                    "Existencias bajas", JOptionPane.WARNING_MESSAGE);
         }
     }
 
@@ -351,6 +481,8 @@ public class J_Administrador extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JMenuBar barraMenu;
     private javax.swing.JButton btnAgregar;
+    private javax.swing.JButton btnEliminar;
+    private javax.swing.JButton btnResurtir;
     private javax.swing.JMenuItem itemCerrarSesion;
     private javax.swing.JMenuItem itemReporteVentas;
     private javax.swing.JMenuItem itemSalir;
@@ -362,6 +494,7 @@ public class J_Administrador extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
+    private javax.swing.JLabel jLabel8;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JPopupMenu.Separator jSeparator1;
     private javax.swing.JLabel lblSesion;
@@ -372,6 +505,7 @@ public class J_Administrador extends javax.swing.JFrame {
     private javax.swing.JTextField txtCodigo;
     private javax.swing.JTextField txtExistencias;
     private javax.swing.JTextField txtNombre;
+    private javax.swing.JTextField txtPiezas;
     private javax.swing.JTextField txtPrecio;
     // End of variables declaration//GEN-END:variables
 }
