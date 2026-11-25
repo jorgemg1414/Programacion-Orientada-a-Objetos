@@ -25,9 +25,12 @@ import javax.swing.table.DefaultTableModel;
  *   txtExistencias  -> cuantas piezas hay
  *   btnAgregar      -> valida los datos y agrega el producto al inventario
  *   tblInventario   -> tabla con todos los productos (va dentro de jScrollPane1 para poder bajar)
- *   btnReporte      -> abre el reporte de ventas (J_ReporteVentas)
- *   btnCerrarSesion -> regresa al inicio de sesion
- * Los jLabel son solo los textos fijos de la ventana.
+ *   barraMenu       -> barra de menus de arriba (igual que la de mavenproject1). Tiene:
+ *                        menuReportes > itemReporteVentas -> abre el reporte de ventas (J_ReporteVentas)
+ *                        menuSesion > itemCerrarSesion    -> regresa al inicio de sesion
+ *                        menuSesion > itemSalir           -> cierra el programa
+ * Los jLabel son solo los textos fijos de la ventana y jSeparator1 es la rayita que separa
+ * Cerrar sesion de Salir en el menu.
  */
 public class J_Administrador extends javax.swing.JFrame {
 
@@ -53,6 +56,13 @@ public class J_Administrador extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        barraMenu = new javax.swing.JMenuBar();
+        menuReportes = new javax.swing.JMenu();
+        itemReporteVentas = new javax.swing.JMenuItem();
+        menuSesion = new javax.swing.JMenu();
+        itemCerrarSesion = new javax.swing.JMenuItem();
+        jSeparator1 = new javax.swing.JPopupMenu.Separator();
+        itemSalir = new javax.swing.JMenuItem();
         jLabel1 = new javax.swing.JLabel();
         lblSesion = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
@@ -68,8 +78,6 @@ public class J_Administrador extends javax.swing.JFrame {
         jLabel7 = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
         tblInventario = new javax.swing.JTable();
-        btnReporte = new javax.swing.JButton();
-        btnCerrarSesion = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Punto de Venta - Administrador");
@@ -121,11 +129,28 @@ public class J_Administrador extends javax.swing.JFrame {
             tblInventario.getColumnModel().getColumn(3).setPreferredWidth(100);
         }
 
-        btnReporte.setText("Reporte de ventas");
-        btnReporte.addActionListener(this::btnReporteActionPerformed);
+        menuReportes.setText("Reportes");
 
-        btnCerrarSesion.setText("Cerrar sesión");
-        btnCerrarSesion.addActionListener(this::btnCerrarSesionActionPerformed);
+        itemReporteVentas.setText("Reporte de ventas");
+        itemReporteVentas.addActionListener(this::itemReporteVentasActionPerformed);
+        menuReportes.add(itemReporteVentas);
+
+        barraMenu.add(menuReportes);
+
+        menuSesion.setText("Sesión");
+
+        itemCerrarSesion.setText("Cerrar sesión");
+        itemCerrarSesion.addActionListener(this::itemCerrarSesionActionPerformed);
+        menuSesion.add(itemCerrarSesion);
+        menuSesion.add(jSeparator1);
+
+        itemSalir.setText("Salir");
+        itemSalir.addActionListener(this::itemSalirActionPerformed);
+        menuSesion.add(itemSalir);
+
+        barraMenu.add(menuSesion);
+
+        setJMenuBar(barraMenu);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -157,11 +182,7 @@ public class J_Administrador extends javax.swing.JFrame {
                         .addGap(25, 25, 25)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jLabel7)
-                            .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 420, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                                .addComponent(btnReporte)
-                                .addGap(12, 12, 12)
-                                .addComponent(btnCerrarSesion)))))
+                            .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 420, javax.swing.GroupLayout.PREFERRED_SIZE))))
                 .addGap(20, 20, 20))
         );
         layout.setVerticalGroup(
@@ -197,10 +218,6 @@ public class J_Administrador extends javax.swing.JFrame {
                         .addComponent(jLabel7)
                         .addGap(12, 12, 12)
                         .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 220, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addGap(18, 18, 18)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btnReporte)
-                    .addComponent(btnCerrarSesion))
                 .addGap(20, 20, 20))
         );
 
@@ -265,17 +282,22 @@ public class J_Administrador extends javax.swing.JFrame {
         JOptionPane.showMessageDialog(this, "Producto agregado al inventario");
     }//GEN-LAST:event_btnAgregarActionPerformed
 
-    //Boton Reporte de ventas: abre la ventana con todas las ventas y su resumen
-    private void btnReporteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnReporteActionPerformed
+    //Menu Reportes > Reporte de ventas: abre la ventana con todas las ventas y su resumen
+    private void itemReporteVentasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itemReporteVentasActionPerformed
         //J_ReporteVentas es modal: esta ventana se queda esperando hasta que se cierre el reporte
         new J_ReporteVentas(this).setVisible(true);
-    }//GEN-LAST:event_btnReporteActionPerformed
+    }//GEN-LAST:event_itemReporteVentasActionPerformed
 
-    //Boton Cerrar sesion: abre otra vez el inicio de sesion y cierra esta ventana
-    private void btnCerrarSesionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCerrarSesionActionPerformed
+    //Menu Sesion > Cerrar sesion: abre otra vez el inicio de sesion y cierra esta ventana
+    private void itemCerrarSesionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itemCerrarSesionActionPerformed
         new J_InicioSesion().setVisible(true);
         this.dispose();
-    }//GEN-LAST:event_btnCerrarSesionActionPerformed
+    }//GEN-LAST:event_itemCerrarSesionActionPerformed
+
+    //Menu Sesion > Salir: cierra todo el programa, igual que la opcion Salir de mavenproject1
+    private void itemSalirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itemSalirActionPerformed
+        System.exit(0);
+    }//GEN-LAST:event_itemSalirActionPerformed
 
     //Llena la tabla con todos los productos de PuntoDeVenta.listaProductos
     private void mostrarInventario() {
@@ -306,9 +328,11 @@ public class J_Administrador extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JMenuBar barraMenu;
     private javax.swing.JButton btnAgregar;
-    private javax.swing.JButton btnCerrarSesion;
-    private javax.swing.JButton btnReporte;
+    private javax.swing.JMenuItem itemCerrarSesion;
+    private javax.swing.JMenuItem itemReporteVentas;
+    private javax.swing.JMenuItem itemSalir;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
@@ -317,7 +341,10 @@ public class J_Administrador extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JPopupMenu.Separator jSeparator1;
     private javax.swing.JLabel lblSesion;
+    private javax.swing.JMenu menuReportes;
+    private javax.swing.JMenu menuSesion;
     private javax.swing.JTable tblInventario;
     private javax.swing.JTextField txtCodigo;
     private javax.swing.JTextField txtExistencias;
