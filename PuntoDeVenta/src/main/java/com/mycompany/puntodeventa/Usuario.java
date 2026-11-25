@@ -34,6 +34,12 @@ public abstract class Usuario {
      */
     public abstract void abrirMenu();
 
+    /*Otro metodo abstracto: cada tipo de usuario regresa su nombre ("Administrador" o "Cliente").
+     * Se usa en la tabla de la ventana de usuarios. Es igual que getTipo() de Cuarto y de Cliente
+     * en el Hotel Nodora.
+     */
+    public abstract String getTipo();
+
     /*Getters: regresan el valor de los atributos (son private, por eso se necesitan)*/
     //Regresa el usuario con el que se inicia sesion
     public String getId() {

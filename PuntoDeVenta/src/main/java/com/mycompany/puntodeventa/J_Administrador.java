@@ -27,6 +27,7 @@ import javax.swing.table.DefaultTableModel;
  *   tblInventario   -> tabla con todos los productos (va dentro de jScrollPane1 para poder bajar)
  *   barraMenu       -> barra de menus de arriba (igual que la de mavenproject1). Tiene:
  *                        menuReportes > itemReporteVentas -> abre el reporte de ventas (J_ReporteVentas)
+ *                        menuUsuarios > itemUsuarios      -> abre la ventana de usuarios (J_Usuarios)
  *                        menuSesion > itemCerrarSesion    -> regresa al inicio de sesion
  *                        menuSesion > itemSalir           -> cierra el programa
  * Los jLabel son solo los textos fijos de la ventana y jSeparator1 es la rayita que separa
@@ -34,12 +35,15 @@ import javax.swing.table.DefaultTableModel;
  */
 public class J_Administrador extends javax.swing.JFrame {
 
+    private Administrador admin; //El administrador que inicio sesion; la ventana de usuarios lo necesita
+
     /**
      * Creates new form J_Administrador
      */
     //Recibe al administrador que inicio sesion para mostrar su nombre
     public J_Administrador(Administrador admin) {
         initComponents();
+        this.admin = admin;
         lblSesion.setText("Sesión: " + admin.getNombre());
         //Al presionar Enter se oprime el boton Agregar producto
         getRootPane().setDefaultButton(btnAgregar);
@@ -59,6 +63,8 @@ public class J_Administrador extends javax.swing.JFrame {
         barraMenu = new javax.swing.JMenuBar();
         menuReportes = new javax.swing.JMenu();
         itemReporteVentas = new javax.swing.JMenuItem();
+        menuUsuarios = new javax.swing.JMenu();
+        itemUsuarios = new javax.swing.JMenuItem();
         menuSesion = new javax.swing.JMenu();
         itemCerrarSesion = new javax.swing.JMenuItem();
         jSeparator1 = new javax.swing.JPopupMenu.Separator();
@@ -136,6 +142,14 @@ public class J_Administrador extends javax.swing.JFrame {
         menuReportes.add(itemReporteVentas);
 
         barraMenu.add(menuReportes);
+
+        menuUsuarios.setText("Usuarios");
+
+        itemUsuarios.setText("Administrar usuarios");
+        itemUsuarios.addActionListener(this::itemUsuariosActionPerformed);
+        menuUsuarios.add(itemUsuarios);
+
+        barraMenu.add(menuUsuarios);
 
         menuSesion.setText("Sesión");
 
@@ -288,6 +302,12 @@ public class J_Administrador extends javax.swing.JFrame {
         new J_ReporteVentas(this).setVisible(true);
     }//GEN-LAST:event_itemReporteVentasActionPerformed
 
+    //Menu Usuarios > Administrar usuarios: abre la ventana para crear y eliminar usuarios.
+    //Se le pasa admin para que no se pueda eliminar al administrador que esta usando el programa
+    private void itemUsuariosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itemUsuariosActionPerformed
+        new J_Usuarios(this, admin).setVisible(true);
+    }//GEN-LAST:event_itemUsuariosActionPerformed
+
     //Menu Sesion > Cerrar sesion: abre otra vez el inicio de sesion y cierra esta ventana
     private void itemCerrarSesionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itemCerrarSesionActionPerformed
         new J_InicioSesion().setVisible(true);
@@ -333,6 +353,7 @@ public class J_Administrador extends javax.swing.JFrame {
     private javax.swing.JMenuItem itemCerrarSesion;
     private javax.swing.JMenuItem itemReporteVentas;
     private javax.swing.JMenuItem itemSalir;
+    private javax.swing.JMenuItem itemUsuarios;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
@@ -345,6 +366,7 @@ public class J_Administrador extends javax.swing.JFrame {
     private javax.swing.JLabel lblSesion;
     private javax.swing.JMenu menuReportes;
     private javax.swing.JMenu menuSesion;
+    private javax.swing.JMenu menuUsuarios;
     private javax.swing.JTable tblInventario;
     private javax.swing.JTextField txtCodigo;
     private javax.swing.JTextField txtExistencias;
