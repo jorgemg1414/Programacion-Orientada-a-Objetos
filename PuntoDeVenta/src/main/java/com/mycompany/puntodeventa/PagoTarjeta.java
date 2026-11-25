@@ -54,6 +54,12 @@ public class PagoTarjeta extends Pago {
         return true;
     }
 
+    //Nombre de esta forma de pago; se guarda en la venta y sale en el reporte de ventas
+    @Override
+    public String getFormaPago() {
+        return "Tarjeta";
+    }
+
     //Revisa que el texto tenga puros numeros (sin letras, espacios ni guiones)
     private boolean soloNumeros(String texto) {
         for (int i = 0; i < texto.length(); i++) {

@@ -35,6 +35,11 @@ public abstract class Pago {
      */
     public abstract boolean realizarPago();
 
+    /*Otro metodo abstracto: cada forma de pago regresa su nombre ("Tarjeta", "PayPal" o "Efectivo").
+     * La clase Venta lo usa para guardar como se pago, sin preguntar de que tipo es el pago (polimorfismo).
+     */
+    public abstract String getFormaPago();
+
     /*Getters: los usan las clases que no son hijas, como la ventana de pago*/
     //Regresa el total que se cobra
     public double getMonto() {

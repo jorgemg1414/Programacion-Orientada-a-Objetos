@@ -62,6 +62,16 @@ public class Cesta {
         return total;
     }
 
+    //Suma las piezas de todos los renglones, ej. 2 refrescos y 1 leche = 3 piezas.
+    //La venta lo usa para guardar cuantas piezas se llevo el cliente
+    public int getTotalPiezas() {
+        int piezas = 0;
+        for (int i = 0; i < items.size(); i++) {
+            piezas = piezas + items.get(i).getCantidad();
+        }
+        return piezas;
+    }
+
     //true si la cesta no tiene nada (sirve para no dejar pagar una cesta vacia)
     public boolean estaVacia() {
         return items.isEmpty();

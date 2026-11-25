@@ -36,4 +36,10 @@ public class PagoPayPal extends Pago {
                 + "\nTotal: $" + String.format("%.2f", monto);
         return true;
     }
+
+    //Nombre de esta forma de pago; se guarda en la venta y sale en el reporte de ventas
+    @Override
+    public String getFormaPago() {
+        return "PayPal";
+    }
 }

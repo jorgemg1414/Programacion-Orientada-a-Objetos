@@ -16,6 +16,7 @@ import javax.swing.JOptionPane;
  * cambia la cesta a la mitad del pago.
  * El cliente elige Tarjeta, PayPal o Efectivo, se arma el objeto de ese tipo de pago
  * y se manda a PuntoDeVenta.procesarPago() (polimorfismo).
+ * Si el pago se aprueba, la venta se guarda en PuntoDeVenta.listaVentas para el reporte de ventas.
  * El diseño esta en J_Pago.form (hecho con la paleta de NetBeans). Con ese archivo NetBeans
  * genera solo initComponents() y la lista de variables del final, por eso no se editan a mano.
  *
@@ -242,8 +243,13 @@ public class J_Pago extends javax.swing.JDialog {
 
         //Polimorfismo: procesarPago no sabe que tipo de pago le llega, solo llama a realizarPago()
         if (PuntoDeVenta.procesarPago(pago)) {
-            //El ticket se arma antes de confirmar la compra, porque confirmarCompra() vacia la cesta
-            String ticket = armarTicket(pago);
+            //Se guarda la venta para el reporte del administrador. Va antes de confirmarCompra(),
+            //porque la venta cuenta las piezas de la cesta y confirmarCompra() la vacia
+            Venta venta = new Venta(cliente, pago);
+            PuntoDeVenta.listaVentas.add(venta);
+
+            //El ticket tambien se arma antes de confirmar la compra, porque necesita lo que hay en la cesta
+            String ticket = armarTicket(venta, pago);
             cliente.getCesta().confirmarCompra(); //Descuenta las existencias y vacia la cesta
             JOptionPane.showMessageDialog(this, ticket, "Compra realizada", JOptionPane.INFORMATION_MESSAGE);
             this.dispose();
@@ -271,9 +277,11 @@ public class J_Pago extends javax.swing.JDialog {
         txtEfectivo.setEnabled(efectivo);
     }
 
-    //Arma el texto del ticket: lo que se compro y al final el comprobante del pago
-    private String armarTicket(Pago pago) {
-        String ticket = "TICKET DE COMPRA\nCliente: " + cliente.getNombre() + "\n\n";
+    //Arma el texto del ticket: folio y fecha de la venta, lo que se compro y al final el comprobante del pago
+    private String armarTicket(Venta venta, Pago pago) {
+        String ticket = "TICKET DE COMPRA"
+                + "\nFolio: " + venta.getFolio() + "     Fecha: " + venta.getFecha()
+                + "\nCliente: " + cliente.getNombre() + "\n\n";
 
         for (int i = 0; i < cliente.getCesta().getItems().size(); i++) {
             ItemCesta contenedor = cliente.getCesta().getItems().get(i);

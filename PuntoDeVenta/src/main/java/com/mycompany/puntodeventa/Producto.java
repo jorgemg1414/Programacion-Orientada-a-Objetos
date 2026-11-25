@@ -17,6 +17,7 @@ public class Producto {
     private String nombre;   //Nombre que se muestra, ej. "Refresco 600 ml"
     private double precio;   //Precio de una pieza
     private int existencias; //Piezas que hay en el inventario
+    private int vendidos;    //Piezas que se han vendido en total; el reporte lo usa para saber cual es el mas vendido
 
     //Constructor: se manda a llamar con new Producto("P01", "Refresco 600 ml", 18.50, 24)
     public Producto(String codigo, String nombre, double precio, int existencias) {
@@ -24,11 +25,14 @@ public class Producto {
         this.nombre = nombre;
         this.precio = precio;
         this.existencias = existencias;
+        this.vendidos = 0; //Un producto nuevo todavia no tiene ventas
     }
 
-    //Resta del inventario las piezas que se vendieron. Se usa cuando el pago se aprueba.
+    //Resta del inventario las piezas que se vendieron y las suma a las vendidas.
+    //Se usa cuando el pago se aprueba.
     public void descontarExistencias(int cantidad) {
         this.existencias = this.existencias - cantidad;
+        this.vendidos = this.vendidos + cantidad;
     }
 
     /*Getters: regresan el valor de los atributos (son private, por eso se necesitan)*/
@@ -50,5 +54,10 @@ public class Producto {
     //Regresa cuantas piezas hay en el inventario
     public int getExistencias() {
         return existencias;
+    }
+
+    //Regresa cuantas piezas se han vendido de este producto
+    public int getVendidos() {
+        return vendidos;
     }
 }
