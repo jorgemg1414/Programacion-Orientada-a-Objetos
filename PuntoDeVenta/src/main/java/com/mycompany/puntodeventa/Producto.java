@@ -18,14 +18,19 @@ public class Producto {
     private double precio;   //Precio de una pieza
     private int existencias; //Piezas que hay en el inventario
     private int vendidos;    //Piezas que se han vendido en total; el reporte lo usa para saber cual es el mas vendido
+    /*Nombre del archivo de su foto, ej. "refresco.png". Las fotos estan en la carpeta
+     * src/main/resources/imagenes del proyecto y la tienda la muestra al seleccionar el producto.
+     */
+    private String imagen;
 
-    //Constructor: se manda a llamar con new Producto("P01", "Refresco 600 ml", 18.50, 24)
-    public Producto(String codigo, String nombre, double precio, int existencias) {
+    //Constructor: se manda a llamar con new Producto("P01", "Refresco 600 ml", 18.50, 24, "refresco.png")
+    public Producto(String codigo, String nombre, double precio, int existencias, String imagen) {
         this.codigo = codigo;
         this.nombre = nombre;
         this.precio = precio;
         this.existencias = existencias;
         this.vendidos = 0; //Un producto nuevo todavia no tiene ventas
+        this.imagen = imagen;
     }
 
     //Resta del inventario las piezas que se vendieron y las suma a las vendidas.
@@ -59,5 +64,10 @@ public class Producto {
     //Regresa cuantas piezas se han vendido de este producto
     public int getVendidos() {
         return vendidos;
+    }
+
+    //Regresa el nombre del archivo de la foto del producto
+    public String getImagen() {
+        return imagen;
     }
 }

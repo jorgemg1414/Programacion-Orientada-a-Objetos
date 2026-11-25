@@ -4,6 +4,7 @@
  */
 package com.mycompany.puntodeventa;
 
+import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 import javax.swing.ListSelectionModel;
 import javax.swing.table.DefaultTableModel;
@@ -21,6 +22,8 @@ import javax.swing.table.DefaultTableModel;
  * Componentes que se usan en el codigo:
  *   lblSesion       -> muestra el nombre del cliente que entro
  *   tblProductos    -> tabla con los productos del inventario (dentro de jScrollPane1)
+ *   lblImagen       -> foto del producto seleccionado en la tabla (un JLabel puede mostrar una imagen)
+ *   lblNombreProducto, lblDetalleProducto -> nombre, precio y existencias del producto seleccionado
  *   txtCantidad     -> cuantas piezas quiere agregar
  *   btnAgregar      -> agrega a la cesta el producto seleccionado
  *   tblCesta        -> tabla con lo que lleva en la cesta (dentro de jScrollPane2)
@@ -29,6 +32,8 @@ import javax.swing.table.DefaultTableModel;
  *   btnPagar        -> abre la ventana de pago (J_Pago)
  *   btnCerrarSesion -> regresa al inicio de sesion
  * Los jLabel son solo los textos fijos de la ventana.
+ * Los iconos de los botones Agregar y Pagar se pusieron en NetBeans con la propiedad icon.
+ * Todas las imagenes estan en la carpeta src/main/resources/imagenes del proyecto.
  */
 public class J_Tienda extends javax.swing.JFrame {
 
@@ -45,6 +50,10 @@ public class J_Tienda extends javax.swing.JFrame {
         //En cada tabla solo se puede seleccionar un renglon a la vez
         tblProductos.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         tblCesta.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        //Cada vez que cambia el renglon seleccionado en la tabla de productos se muestra su foto.
+        //addListSelectionListener es como addActionListener, pero para la seleccion de una tabla;
+        //e -> ... es una lambda, igual que las de los menus de mavenproject1
+        tblProductos.getSelectionModel().addListSelectionListener(e -> mostrarProductoSeleccionado());
         //Al presionar Enter se oprime el boton Agregar a la cesta
         getRootPane().setDefaultButton(btnAgregar);
         actualizarTablas();
@@ -64,6 +73,9 @@ public class J_Tienda extends javax.swing.JFrame {
         jLabel2 = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
         tblProductos = new javax.swing.JTable();
+        lblImagen = new javax.swing.JLabel();
+        lblNombreProducto = new javax.swing.JLabel();
+        lblDetalleProducto = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
         txtCantidad = new javax.swing.JTextField();
         btnAgregar = new javax.swing.JButton();
@@ -111,10 +123,16 @@ public class J_Tienda extends javax.swing.JFrame {
             tblProductos.getColumnModel().getColumn(3).setPreferredWidth(100);
         }
 
+        lblNombreProducto.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblNombreProducto.setText("Selecciona un producto");
+
+        lblDetalleProducto.setText("para ver su foto");
+
         jLabel3.setText("Cantidad");
 
         txtCantidad.setText("1");
 
+        btnAgregar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/carrito.png"))); // NOI18N
         btnAgregar.setText("Agregar a la cesta");
         btnAgregar.addActionListener(this::btnAgregarActionPerformed);
 
@@ -152,6 +170,7 @@ public class J_Tienda extends javax.swing.JFrame {
         lblTotal.setText("Total: $0.00");
 
         btnPagar.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btnPagar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/pagar.png"))); // NOI18N
         btnPagar.setText("Pagar");
         btnPagar.addActionListener(this::btnPagarActionPerformed);
 
@@ -174,11 +193,17 @@ public class J_Tienda extends javax.swing.JFrame {
                             .addComponent(jLabel2)
                             .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 400, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGroup(layout.createSequentialGroup()
-                                .addComponent(jLabel3)
-                                .addGap(10, 10, 10)
-                                .addComponent(txtCantidad, javax.swing.GroupLayout.PREFERRED_SIZE, 60, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(10, 10, 10)
-                                .addComponent(btnAgregar))
+                                .addComponent(lblImagen, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(12, 12, 12)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(lblNombreProducto, javax.swing.GroupLayout.PREFERRED_SIZE, 288, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(lblDetalleProducto, javax.swing.GroupLayout.PREFERRED_SIZE, 288, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addComponent(jLabel3)
+                                        .addGap(10, 10, 10)
+                                        .addComponent(txtCantidad, javax.swing.GroupLayout.PREFERRED_SIZE, 60, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addGap(10, 10, 10)
+                                        .addComponent(btnAgregar))))
                             .addComponent(btnCerrarSesion))
                         .addGap(25, 25, 25)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -207,12 +232,20 @@ public class J_Tienda extends javax.swing.JFrame {
                     .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 220, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 220, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(12, 12, 12)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel3)
-                    .addComponent(txtCantidad, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnAgregar)
-                    .addComponent(btnQuitar)
-                    .addComponent(lblTotal))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lblImagen, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(lblNombreProducto)
+                        .addGap(4, 4, 4)
+                        .addComponent(lblDetalleProducto)
+                        .addGap(14, 14, 14)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel3)
+                            .addComponent(txtCantidad, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnAgregar)))
+                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(btnQuitar)
+                        .addComponent(lblTotal)))
                 .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnCerrarSesion)
@@ -342,6 +375,36 @@ public class J_Tienda extends javax.swing.JFrame {
         lblTotal.setText("Total: $" + String.format("%.2f", cesta.getTotal()));
     }
 
+    //Muestra la foto, el nombre, el precio y las existencias del producto seleccionado en la tabla.
+    //Se llama solo cada vez que cambia la seleccion (ver el constructor)
+    private void mostrarProductoSeleccionado() {
+        int fila = tblProductos.getSelectedRow();
+
+        //Si no hay ningun renglon seleccionado se quita la foto y se pide que elija uno
+        if (fila == -1) {
+            lblImagen.setIcon(null);
+            lblNombreProducto.setText("Selecciona un producto");
+            lblDetalleProducto.setText("para ver su foto");
+            return;
+        }
+
+        //Los renglones de la tabla estan en el mismo orden que listaProductos
+        Producto producto = PuntoDeVenta.listaProductos.get(fila);
+        lblNombreProducto.setText(producto.getNombre());
+        lblDetalleProducto.setText("$" + String.format("%.2f", producto.getPrecio())
+                + "   |   " + producto.getExistencias() + " en existencia");
+
+        //getResource busca el archivo dentro del proyecto (carpeta src/main/resources/imagenes).
+        //Si no lo encuentra regresa null; en ese caso la foto se queda vacia y el programa no truena
+        java.net.URL ruta = getClass().getResource("/imagenes/" + producto.getImagen());
+        if (ruta == null) {
+            lblImagen.setIcon(null);
+        } else {
+            //ImageIcon carga la imagen y setIcon la pone en el label
+            lblImagen.setIcon(new ImageIcon(ruta));
+        }
+    }
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAgregar;
     private javax.swing.JButton btnCerrarSesion;
@@ -353,6 +416,9 @@ public class J_Tienda extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel4;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JLabel lblDetalleProducto;
+    private javax.swing.JLabel lblImagen;
+    private javax.swing.JLabel lblNombreProducto;
     private javax.swing.JLabel lblSesion;
     private javax.swing.JLabel lblTotal;
     private javax.swing.JTable tblCesta;

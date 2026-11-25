@@ -76,12 +76,12 @@ public class PuntoDeVenta {
         listaUsuarios.add(new Administrador("admin", "1234", "Administrador"));
         listaUsuarios.add(new Cliente("cliente", "1234", "Cliente de prueba"));
 
-        //Productos: codigo, nombre, precio y existencias
-        listaProductos.add(new Producto("P01", "Refresco 600 ml", 18.50, 24));
-        listaProductos.add(new Producto("P02", "Papas fritas 45 g", 17.00, 30));
-        listaProductos.add(new Producto("P03", "Galletas de chocolate", 15.00, 20));
-        listaProductos.add(new Producto("P04", "Agua natural 1 L", 12.00, 40));
-        listaProductos.add(new Producto("P05", "Leche entera 1 L", 28.50, 15));
-        listaProductos.add(new Producto("P06", "Pan de caja grande", 45.00, 10));
+        //Productos: codigo, nombre, precio, existencias y el archivo de su foto (en src/main/resources/imagenes)
+        listaProductos.add(new Producto("P01", "Refresco 600 ml", 18.50, 24, "refresco.png"));
+        listaProductos.add(new Producto("P02", "Papas fritas 45 g", 17.00, 30, "papas.png"));
+        listaProductos.add(new Producto("P03", "Galletas de chocolate", 15.00, 20, "galletas.png"));
+        listaProductos.add(new Producto("P04", "Agua natural 1 L", 12.00, 40, "agua.png"));
+        listaProductos.add(new Producto("P05", "Leche entera 1 L", 28.50, 15, "leche.png"));
+        listaProductos.add(new Producto("P06", "Pan de caja grande", 45.00, 10, "pan.png"));
     }
 }

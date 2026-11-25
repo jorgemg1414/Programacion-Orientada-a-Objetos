@@ -290,7 +290,8 @@ public class J_Administrador extends javax.swing.JFrame {
             return;
         }
 
-        PuntoDeVenta.listaProductos.add(new Producto(codigo, nombre, precio, existencias));
+        //Los productos nuevos no traen foto, asi que en la tienda se les muestra la imagen de "Sin imagen"
+        PuntoDeVenta.listaProductos.add(new Producto(codigo, nombre, precio, existencias, "sin_imagen.png"));
         mostrarInventario(); //Se vuelve a llenar la tabla para que aparezca el producto nuevo
         limpiarCampos();
         JOptionPane.showMessageDialog(this, "Producto agregado al inventario");

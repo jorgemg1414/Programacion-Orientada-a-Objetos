@@ -21,6 +21,8 @@ import javax.swing.JOptionPane;
  *   txtContraseña -> caja de contraseña (JPasswordField), muestra puntitos en lugar de letras
  *   btnIngresar   -> revisa que el usuario y la contraseña existan
  *   btnRegistrar  -> abre la ventana Registro
+ *   lblLogo       -> logo de la tienda. Es un JLabel sin texto con la imagen logo.png en su
+ *                    propiedad icon (las imagenes estan en src/main/resources/imagenes)
  * Los jLabel son solo los textos fijos de la ventana.
  */
 public class J_InicioSesion extends javax.swing.JFrame {
@@ -51,6 +53,7 @@ public class J_InicioSesion extends javax.swing.JFrame {
         btnIngresar = new javax.swing.JButton();
         btnRegistrar = new javax.swing.JButton();
         jLabel3 = new javax.swing.JLabel();
+        lblLogo = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Punto de Venta - Iniciar sesión");
@@ -69,6 +72,8 @@ public class J_InicioSesion extends javax.swing.JFrame {
         jLabel3.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jLabel3.setText("Punto de Venta");
 
+        lblLogo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/logo.png"))); // NOI18N
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -76,6 +81,7 @@ public class J_InicioSesion extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addGap(40, 40, 40)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
+                    .addComponent(lblLogo)
                     .addComponent(jLabel3)
                     .addGroup(layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
@@ -95,6 +101,8 @@ public class J_InicioSesion extends javax.swing.JFrame {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addGap(25, 25, 25)
+                .addComponent(lblLogo)
+                .addGap(10, 10, 10)
                 .addComponent(jLabel3)
                 .addGap(25, 25, 25)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
@@ -162,6 +170,7 @@ public class J_InicioSesion extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel lblLogo;
     private javax.swing.JPasswordField txtContraseña;
     private javax.swing.JTextField txtUsuario;
     // End of variables declaration//GEN-END:variables
