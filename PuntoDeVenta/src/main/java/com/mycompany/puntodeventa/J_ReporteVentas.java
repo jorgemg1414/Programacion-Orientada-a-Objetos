@@ -12,20 +12,14 @@ import javax.swing.table.DefaultTableModel;
  */
 
 /*Ventana del reporte de ventas. La abre el administrador.
- * Muestra en una tabla todas las ventas de PuntoDeVenta.listaVentas y abajo un resumen:
- * cuantas ventas hubo, cuantas piezas se vendieron, cuanto se vendio en total y con cada
- * forma de pago, y cual es el producto mas vendido.
+ * Muestra en una tabla todas las ventas de PuntoDeVenta.listaVentas y abajo el total vendido.
  * Es un JDialog modal (igual que J_Pago): mientras esta abierto no se usa la ventana del administrador.
  * El diseño esta en J_ReporteVentas.form (hecho con la paleta de NetBeans). Con ese archivo NetBeans
  * genera solo initComponents() y la lista de variables del final, por eso no se editan a mano.
  *
  * Componentes que se usan en el codigo:
  *   tblVentas       -> tabla con todas las ventas (dentro de jScrollPane1)
- *   lblNumeroVentas -> cuantas ventas se han hecho
- *   lblPiezas       -> cuantas piezas se han vendido en total
  *   lblTotalVendido -> suma de todas las ventas
- *   lblTarjeta, lblPayPal, lblEfectivo -> cuanto se vendio con cada forma de pago
- *   lblMasVendido   -> el producto del que se han vendido mas piezas
  *   btnCerrar       -> cierra el reporte
  * Los jLabel son solo los textos fijos de la ventana.
  */
@@ -43,7 +37,6 @@ public class J_ReporteVentas extends javax.swing.JDialog {
         //Al presionar Enter se oprime el boton Cerrar
         getRootPane().setDefaultButton(btnCerrar);
         mostrarVentas();
-        mostrarResumen();
     }
 
     /**
@@ -58,14 +51,7 @@ public class J_ReporteVentas extends javax.swing.JDialog {
         jLabel1 = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
         tblVentas = new javax.swing.JTable();
-        jLabel2 = new javax.swing.JLabel();
-        lblNumeroVentas = new javax.swing.JLabel();
-        lblPiezas = new javax.swing.JLabel();
         lblTotalVendido = new javax.swing.JLabel();
-        lblTarjeta = new javax.swing.JLabel();
-        lblPayPal = new javax.swing.JLabel();
-        lblEfectivo = new javax.swing.JLabel();
-        lblMasVendido = new javax.swing.JLabel();
         btnCerrar = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
@@ -101,23 +87,8 @@ public class J_ReporteVentas extends javax.swing.JDialog {
             tblVentas.getColumnModel().getColumn(5).setPreferredWidth(90);
         }
 
-        jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jLabel2.setText("Resumen");
-
-        lblNumeroVentas.setText("Ventas realizadas: 0");
-
-        lblPiezas.setText("Piezas vendidas: 0");
-
         lblTotalVendido.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         lblTotalVendido.setText("Total vendido: $0.00");
-
-        lblTarjeta.setText("Tarjeta: $0.00");
-
-        lblPayPal.setText("PayPal: $0.00");
-
-        lblEfectivo.setText("Efectivo: $0.00");
-
-        lblMasVendido.setText("Producto más vendido: -");
 
         btnCerrar.setText("Cerrar");
         btnCerrar.addActionListener(this::btnCerrarActionPerformed);
@@ -131,19 +102,10 @@ public class J_ReporteVentas extends javax.swing.JDialog {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel1)
                     .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 600, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel2)
                     .addGroup(layout.createSequentialGroup()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(lblNumeroVentas)
-                            .addComponent(lblPiezas)
-                            .addComponent(lblTotalVendido))
-                        .addGap(60, 60, 60)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(lblTarjeta)
-                            .addComponent(lblPayPal)
-                            .addComponent(lblEfectivo)))
-                    .addComponent(lblMasVendido)
-                    .addComponent(btnCerrar, javax.swing.GroupLayout.Alignment.TRAILING))
+                        .addComponent(lblTotalVendido)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(btnCerrar)))
                 .addGap(25, 25, 25))
         );
         layout.setVerticalGroup(
@@ -154,23 +116,9 @@ public class J_ReporteVentas extends javax.swing.JDialog {
                 .addGap(12, 12, 12)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
-                .addComponent(jLabel2)
-                .addGap(10, 10, 10)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(lblNumeroVentas)
-                    .addComponent(lblTarjeta))
-                .addGap(8, 8, 8)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(lblPiezas)
-                    .addComponent(lblPayPal))
-                .addGap(8, 8, 8)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lblTotalVendido)
-                    .addComponent(lblEfectivo))
-                .addGap(8, 8, 8)
-                .addComponent(lblMasVendido)
-                .addGap(18, 18, 18)
-                .addComponent(btnCerrar)
+                    .addComponent(btnCerrar))
                 .addGap(20, 20, 20))
         );
 
@@ -182,11 +130,12 @@ public class J_ReporteVentas extends javax.swing.JDialog {
         this.dispose();
     }//GEN-LAST:event_btnCerrarActionPerformed
 
-    //Llena la tabla con todas las ventas de PuntoDeVenta.listaVentas
+    //Llena la tabla con todas las ventas de PuntoDeVenta.listaVentas y suma el total vendido
     private void mostrarVentas() {
         //El modelo es el que guarda los renglones de la tabla
         DefaultTableModel modelo = (DefaultTableModel) tblVentas.getModel();
         modelo.setRowCount(0); //Se borran los renglones viejos para que no se repitan
+        double totalVendido = 0; //La suma empieza en 0 y en cada vuelta del for se le suma una venta
 
         for (int i = 0; i < PuntoDeVenta.listaVentas.size(); i++) {
             Venta contenedor = PuntoDeVenta.listaVentas.get(i);
@@ -200,76 +149,17 @@ public class J_ReporteVentas extends javax.swing.JDialog {
                 contenedor.getPiezas(),
                 "$" + String.format("%.2f", contenedor.getTotal())
             });
-        }
-    }
 
-    /*Calcula el resumen recorriendo todas las ventas y lo pone en los labels.
-     * Es la misma idea que calcularGanancias() del Hotel Nodora: las sumas empiezan en 0
-     * y en cada vuelta del for se les va sumando lo de una venta.
-     */
-    private void mostrarResumen() {
-        int piezas = 0;
-        double totalVendido = 0;
-        double tarjeta = 0;
-        double paypal = 0;
-        double efectivo = 0;
-
-        for (int i = 0; i < PuntoDeVenta.listaVentas.size(); i++) {
-            Venta contenedor = PuntoDeVenta.listaVentas.get(i);
-            piezas = piezas + contenedor.getPiezas();
             totalVendido = totalVendido + contenedor.getTotal();
-
-            //El total de la venta tambien se suma a lo que se vendio con su forma de pago
-            if (contenedor.getFormaPago().equals("Tarjeta")) {
-                tarjeta = tarjeta + contenedor.getTotal();
-            } else if (contenedor.getFormaPago().equals("PayPal")) {
-                paypal = paypal + contenedor.getTotal();
-            } else {
-                efectivo = efectivo + contenedor.getTotal();
-            }
         }
 
-        //size() es cuantas ventas hay en la lista
-        lblNumeroVentas.setText("Ventas realizadas: " + PuntoDeVenta.listaVentas.size());
-        lblPiezas.setText("Piezas vendidas: " + piezas);
         lblTotalVendido.setText("Total vendido: $" + String.format("%.2f", totalVendido));
-        lblTarjeta.setText("Tarjeta: $" + String.format("%.2f", tarjeta));
-        lblPayPal.setText("PayPal: $" + String.format("%.2f", paypal));
-        lblEfectivo.setText("Efectivo: $" + String.format("%.2f", efectivo));
-
-        //Producto mas vendido: se recorre el inventario buscando el que tenga mas piezas vendidas.
-        //masVendido empieza en null, que quiere decir "todavia no encuentro ninguno"
-        Producto masVendido = null;
-        for (int i = 0; i < PuntoDeVenta.listaProductos.size(); i++) {
-            Producto contenedor = PuntoDeVenta.listaProductos.get(i);
-
-            if (contenedor.getVendidos() > 0) {
-                //Se queda con este si es el primero que tiene ventas o si vendio mas que el que llevabamos
-                if (masVendido == null || contenedor.getVendidos() > masVendido.getVendidos()) {
-                    masVendido = contenedor;
-                }
-            }
-        }
-
-        if (masVendido == null) {
-            lblMasVendido.setText("Producto más vendido: todavía no hay ventas");
-        } else {
-            lblMasVendido.setText("Producto más vendido: " + masVendido.getNombre()
-                    + " (piezas vendidas: " + masVendido.getVendidos() + ")");
-        }
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnCerrar;
     private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel2;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JLabel lblEfectivo;
-    private javax.swing.JLabel lblMasVendido;
-    private javax.swing.JLabel lblNumeroVentas;
-    private javax.swing.JLabel lblPayPal;
-    private javax.swing.JLabel lblPiezas;
-    private javax.swing.JLabel lblTarjeta;
     private javax.swing.JLabel lblTotalVendido;
     private javax.swing.JTable tblVentas;
     // End of variables declaration//GEN-END:variables

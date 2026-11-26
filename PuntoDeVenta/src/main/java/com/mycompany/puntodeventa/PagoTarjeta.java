@@ -21,16 +21,17 @@ public class PagoTarjeta extends Pago {
     public PagoTarjeta(double monto, String numeroTarjeta, String titular, String cvv) {
         //super manda el monto al constructor de la clase Pago
         super(monto);
-        //Se quitan los espacios por si escribe el numero como 1234 5678 1234 5678
-        this.numeroTarjeta = numeroTarjeta.replace(" ", "");
+        //trim() quita los espacios que se hayan escrito antes o despues
+        this.numeroTarjeta = numeroTarjeta.trim();
         this.titular = titular.trim();
         this.cvv = cvv.trim();
     }
 
-    //Version de tarjeta de realizarPago(): revisa los numeros y el titular y arma el comprobante
+    //Version de tarjeta de realizarPago(): revisa los datos y arma el comprobante
     @Override
     public boolean realizarPago() {
-        if (numeroTarjeta.length() != 16 || !soloNumeros(numeroTarjeta)) {
+        //length() dice cuantos caracteres tiene el texto
+        if (numeroTarjeta.length() != 16) {
             mensaje = "El número de tarjeta debe tener 16 dígitos";
             return false;
         }
@@ -40,7 +41,7 @@ public class PagoTarjeta extends Pago {
             return false;
         }
 
-        if (cvv.length() != 3 || !soloNumeros(cvv)) {
+        if (cvv.length() != 3) {
             mensaje = "El CVV debe tener 3 dígitos";
             return false;
         }
@@ -58,15 +59,5 @@ public class PagoTarjeta extends Pago {
     @Override
     public String getFormaPago() {
         return "Tarjeta";
-    }
-
-    //Revisa que el texto tenga puros numeros (sin letras, espacios ni guiones)
-    private boolean soloNumeros(String texto) {
-        for (int i = 0; i < texto.length(); i++) {
-            if (!Character.isDigit(texto.charAt(i))) {
-                return false;
-            }
-        }
-        return true;
     }
 }

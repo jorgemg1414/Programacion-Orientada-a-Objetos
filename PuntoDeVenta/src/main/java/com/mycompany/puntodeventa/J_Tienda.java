@@ -7,6 +7,8 @@ package com.mycompany.puntodeventa;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JLabel;
@@ -183,7 +185,6 @@ public class J_Tienda extends javax.swing.JFrame {
         panelCatalogo.setBackground(new java.awt.Color(238, 240, 243));
         panelCatalogo.setLayout(null);
 
-        txtBuscar.addActionListener(this::txtBuscarActionPerformed);
         panelCatalogo.add(txtBuscar);
         txtBuscar.setBounds(25, 22, 690, 32);
 
@@ -346,11 +347,6 @@ public class J_Tienda extends javax.swing.JFrame {
         verCatalogo();
     }//GEN-LAST:event_btnBuscarActionPerformed
 
-    //Al presionar Enter en el buscador se busca, como si se oprimiera el boton Buscar
-    private void txtBuscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtBuscarActionPerformed
-        btnBuscar.doClick(); //doClick() oprime el boton desde el codigo
-    }//GEN-LAST:event_txtBuscarActionPerformed
-
     //Boton Quitar producto: quita de la cesta el renglon seleccionado
     private void btnQuitarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnQuitarActionPerformed
         int fila = tblCesta.getSelectedRow();
@@ -460,13 +456,8 @@ public class J_Tienda extends javax.swing.JFrame {
         renglon.setLayout(null);
         renglon.setBackground(Color.WHITE);
 
-        //Foto del producto. getResource busca el archivo en src/main/resources/imagenes; si no lo
-        //encuentra regresa null y se usa la imagen de "Sin imagen" para que el programa no truene
-        java.net.URL ruta = getClass().getResource("/imagenes/" + producto.getImagen());
-        if (ruta == null) {
-            ruta = getClass().getResource("/imagenes/sin_imagen.png");
-        }
-        JLabel lblFoto = new JLabel(new ImageIcon(ruta));
+        //Foto del producto. getResource busca el archivo en la carpeta src/main/resources/imagenes
+        JLabel lblFoto = new JLabel(new ImageIcon(getClass().getResource("/imagenes/" + producto.getImagen())));
         lblFoto.setBounds(10, 10, 100, 100);
 
         JLabel lblNombre = new JLabel(producto.getNombre());
@@ -489,9 +480,14 @@ public class J_Tienda extends javax.swing.JFrame {
 
         JButton btnAgregar = new JButton("Agregar");
         btnAgregar.setBounds(630, 44, 120, 32);
-        //Como las casillas del Tres en linea: a cada boton se le pone su accion, y la lambda
-        //se acuerda de SU producto y de SU caja de cantidad
-        btnAgregar.addActionListener(e -> agregarALaCesta(producto, txtCantidad));
+        //Igual que las casillas del Tres en linea: a cada boton se le pone su accion con new ActionListener().
+        //Cada boton se acuerda de SU producto y de SU caja de cantidad
+        btnAgregar.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                agregarALaCesta(producto, txtCantidad);
+            }
+        });
 
         renglon.add(lblFoto);
         renglon.add(lblNombre);

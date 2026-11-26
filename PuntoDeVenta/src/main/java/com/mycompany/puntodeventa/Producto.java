@@ -22,9 +22,8 @@ public class Producto {
     private String categoria;
     private double precio;   //Precio de una pieza
     private int existencias; //Piezas que hay en el inventario
-    private int vendidos;    //Piezas que se han vendido en total; el reporte lo usa para saber cual es el mas vendido
     /*Nombre del archivo de su foto, ej. "refresco.png". Las fotos estan en la carpeta
-     * src/main/resources/imagenes del proyecto y la tienda la muestra al seleccionar el producto.
+     * src/main/resources/imagenes del proyecto y la tienda la muestra en el renglon del producto.
      */
     private String imagen;
 
@@ -35,33 +34,17 @@ public class Producto {
         this.categoria = categoria;
         this.precio = precio;
         this.existencias = existencias;
-        this.vendidos = 0; //Un producto nuevo todavia no tiene ventas
         this.imagen = imagen;
     }
 
-    //Resta del inventario las piezas que se vendieron y las suma a las vendidas.
-    //Se usa cuando el pago se aprueba.
+    //Resta del inventario las piezas que se vendieron. Se usa cuando el pago se aprueba
     public void descontarExistencias(int cantidad) {
         this.existencias = this.existencias - cantidad;
-        this.vendidos = this.vendidos + cantidad;
     }
 
     //Suma piezas al inventario cuando el administrador resurte el producto
     public void agregarExistencias(int cantidad) {
         this.existencias = this.existencias + cantidad;
-    }
-
-    /*Regresa como esta el producto en el inventario, para la columna Estado del administrador:
-     * "Agotado" si ya no hay piezas, "Por agotarse" si quedan 5 o menos y "Disponible" si hay mas.
-     */
-    public String getEstado() {
-        if (existencias == 0) {
-            return "Agotado";
-        } else if (existencias <= 5) {
-            return "Por agotarse";
-        } else {
-            return "Disponible";
-        }
     }
 
     /*Getters: regresan el valor de los atributos (son private, por eso se necesitan)*/
@@ -88,11 +71,6 @@ public class Producto {
     //Regresa cuantas piezas hay en el inventario
     public int getExistencias() {
         return existencias;
-    }
-
-    //Regresa cuantas piezas se han vendido de este producto
-    public int getVendidos() {
-        return vendidos;
     }
 
     //Regresa el nombre del archivo de la foto del producto

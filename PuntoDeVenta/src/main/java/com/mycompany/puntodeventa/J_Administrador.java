@@ -14,8 +14,7 @@ import javax.swing.table.DefaultTableModel;
  */
 
 /*Ventana del administrador. Se abre cuando inicia sesion un Administrador.
- * Aqui se dan de alta productos nuevos, se ve el inventario completo (productos, existencias y estado)
- * y se resurten o eliminan productos. Al abrirse avisa si hay productos por agotarse.
+ * Aqui se dan de alta productos nuevos, se ve el inventario completo y se resurten o eliminan productos.
  * El diseño esta en J_Administrador.form (hecho con la paleta de NetBeans). Con ese archivo NetBeans
  * genera solo initComponents() y la lista de variables del final, por eso no se editan a mano.
  *
@@ -35,7 +34,6 @@ import javax.swing.table.DefaultTableModel;
  *   btnEliminar     -> quita del inventario el producto seleccionado en la tabla
  *   barraMenu      -> barra de menus de arriba (igual que la de mavenproject1). Tiene:
  *                        menuReportes > itemReporteVentas -> abre el reporte de ventas (J_ReporteVentas)
- *                        menuUsuarios > itemUsuarios      -> abre la ventana de usuarios (J_Usuarios)
  *                        menuSesion > itemCerrarSesion    -> regresa al inicio de sesion
  *                        menuSesion > itemSalir           -> cierra el programa
  * Los jLabel son solo los textos fijos de la ventana y jSeparator1 es la rayita que separa
@@ -43,15 +41,12 @@ import javax.swing.table.DefaultTableModel;
  */
 public class J_Administrador extends javax.swing.JFrame {
 
-    private Administrador admin; //El administrador que inicio sesion; la ventana de usuarios lo necesita
-
     /**
      * Creates new form J_Administrador
      */
     //Recibe al administrador que inicio sesion para mostrar su nombre
     public J_Administrador(Administrador admin) {
         initComponents();
-        this.admin = admin;
         lblSesion.setText("Sesión: " + admin.getNombre());
         //En la tabla solo se puede seleccionar un renglon a la vez (igual que en la tienda)
         tblInventario.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
@@ -73,8 +68,6 @@ public class J_Administrador extends javax.swing.JFrame {
         barraMenu = new javax.swing.JMenuBar();
         menuReportes = new javax.swing.JMenu();
         itemReporteVentas = new javax.swing.JMenuItem();
-        menuUsuarios = new javax.swing.JMenu();
-        itemUsuarios = new javax.swing.JMenuItem();
         menuSesion = new javax.swing.JMenu();
         itemCerrarSesion = new javax.swing.JMenuItem();
         jSeparator1 = new javax.swing.JPopupMenu.Separator();
@@ -104,11 +97,6 @@ public class J_Administrador extends javax.swing.JFrame {
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Punto de Venta - Administrador");
         setResizable(false);
-        addWindowListener(new java.awt.event.WindowAdapter() {
-            public void windowOpened(java.awt.event.WindowEvent evt) {
-                formWindowOpened(evt);
-            }
-        });
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jLabel1.setText("Panel del administrador");
@@ -141,11 +129,11 @@ public class J_Administrador extends javax.swing.JFrame {
 
             },
             new String [] {
-                "Código", "Nombre", "Categoría", "Precio", "Existencias", "Estado"
+                "Código", "Nombre", "Categoría", "Precio", "Existencias"
             }
         ) {
             boolean[] canEdit = new boolean [] {
-                false, false, false, false, false, false
+                false, false, false, false, false
             };
 
             public boolean isCellEditable(int rowIndex, int columnIndex) {
@@ -155,16 +143,13 @@ public class J_Administrador extends javax.swing.JFrame {
         jScrollPane1.setViewportView(tblInventario);
         if (tblInventario.getColumnModel().getColumnCount() > 0) {
             tblInventario.getColumnModel().getColumn(0).setPreferredWidth(60);
-            tblInventario.getColumnModel().getColumn(1).setPreferredWidth(155);
-            tblInventario.getColumnModel().getColumn(2).setPreferredWidth(80);
-            tblInventario.getColumnModel().getColumn(3).setPreferredWidth(55);
+            tblInventario.getColumnModel().getColumn(1).setPreferredWidth(160);
+            tblInventario.getColumnModel().getColumn(2).setPreferredWidth(85);
+            tblInventario.getColumnModel().getColumn(3).setPreferredWidth(65);
             tblInventario.getColumnModel().getColumn(4).setPreferredWidth(90);
-            tblInventario.getColumnModel().getColumn(5).setPreferredWidth(100);
         }
 
         jLabel8.setText("Piezas");
-
-        txtPiezas.addActionListener(this::txtPiezasActionPerformed);
 
         btnResurtir.setText("Resurtir");
         btnResurtir.addActionListener(this::btnResurtirActionPerformed);
@@ -179,14 +164,6 @@ public class J_Administrador extends javax.swing.JFrame {
         menuReportes.add(itemReporteVentas);
 
         barraMenu.add(menuReportes);
-
-        menuUsuarios.setText("Usuarios");
-
-        itemUsuarios.setText("Administrar usuarios");
-        itemUsuarios.addActionListener(this::itemUsuariosActionPerformed);
-        menuUsuarios.add(itemUsuarios);
-
-        barraMenu.add(menuUsuarios);
 
         menuSesion.setText("Sesión");
 
@@ -235,7 +212,7 @@ public class J_Administrador extends javax.swing.JFrame {
                         .addGap(25, 25, 25)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jLabel7)
-                            .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 540, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 460, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGroup(layout.createSequentialGroup()
                                 .addComponent(jLabel8)
                                 .addGap(10, 10, 10)
@@ -390,12 +367,6 @@ public class J_Administrador extends javax.swing.JFrame {
                 + "\nAhora hay " + producto.getExistencias() + " en existencia");
     }//GEN-LAST:event_btnResurtirActionPerformed
 
-    //Al presionar Enter en la caja de piezas se resurte, como si se oprimiera el boton Resurtir.
-    //(sin esto, Enter oprimiria el boton Agregar producto, que es el boton por defecto de la ventana)
-    private void txtPiezasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtPiezasActionPerformed
-        btnResurtir.doClick(); //doClick() oprime el boton desde el codigo
-    }//GEN-LAST:event_txtPiezasActionPerformed
-
     //Boton Eliminar producto: quita del inventario el producto seleccionado en la tabla
     private void btnEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEliminarActionPerformed
         int fila = tblInventario.getSelectedRow();
@@ -419,22 +390,11 @@ public class J_Administrador extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_btnEliminarActionPerformed
 
-    //Se ejecuta una sola vez, cuando la ventana se termina de abrir: avisa si hay productos por agotarse
-    private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
-        avisarExistenciasBajas();
-    }//GEN-LAST:event_formWindowOpened
-
     //Menu Reportes > Reporte de ventas: abre la ventana con todas las ventas y su resumen
     private void itemReporteVentasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itemReporteVentasActionPerformed
         //J_ReporteVentas es modal: esta ventana se queda esperando hasta que se cierre el reporte
         new J_ReporteVentas(this).setVisible(true);
     }//GEN-LAST:event_itemReporteVentasActionPerformed
-
-    //Menu Usuarios > Administrar usuarios: abre la ventana para crear y eliminar usuarios.
-    //Se le pasa admin para que no se pueda eliminar al administrador que esta usando el programa
-    private void itemUsuariosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itemUsuariosActionPerformed
-        new J_Usuarios(this, admin).setVisible(true);
-    }//GEN-LAST:event_itemUsuariosActionPerformed
 
     //Menu Sesion > Cerrar sesion: abre otra vez el inicio de sesion y cierra esta ventana
     private void itemCerrarSesionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itemCerrarSesionActionPerformed
@@ -462,30 +422,8 @@ public class J_Administrador extends javax.swing.JFrame {
                 contenedor.getNombre(),
                 contenedor.getCategoria(),
                 "$" + String.format("%.2f", contenedor.getPrecio()),
-                contenedor.getExistencias(),
-                contenedor.getEstado() //"Disponible", "Por agotarse" o "Agotado"
+                contenedor.getExistencias()
             });
-        }
-    }
-
-    //Junta en un solo mensaje los productos con 5 piezas o menos y lo muestra.
-    //Si todos tienen suficientes piezas no muestra nada
-    private void avisarExistenciasBajas() {
-        String lista = "";
-
-        for (int i = 0; i < PuntoDeVenta.listaProductos.size(); i++) {
-            Producto contenedor = PuntoDeVenta.listaProductos.get(i);
-
-            //getEstado() dice "Disponible" cuando hay mas de 5 piezas; los demas se agregan al aviso
-            if (!contenedor.getEstado().equals("Disponible")) {
-                lista = lista + "\n- " + contenedor.getNombre() + ": " + contenedor.getExistencias() + " piezas";
-            }
-        }
-
-        //Si la lista se quedo vacia es que ningun producto se esta acabando
-        if (!lista.isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Estos productos se están acabando, hay que resurtirlos:" + lista,
-                    "Existencias bajas", JOptionPane.WARNING_MESSAGE);
         }
     }
 
@@ -508,7 +446,6 @@ public class J_Administrador extends javax.swing.JFrame {
     private javax.swing.JMenuItem itemCerrarSesion;
     private javax.swing.JMenuItem itemReporteVentas;
     private javax.swing.JMenuItem itemSalir;
-    private javax.swing.JMenuItem itemUsuarios;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
@@ -523,7 +460,6 @@ public class J_Administrador extends javax.swing.JFrame {
     private javax.swing.JLabel lblSesion;
     private javax.swing.JMenu menuReportes;
     private javax.swing.JMenu menuSesion;
-    private javax.swing.JMenu menuUsuarios;
     private javax.swing.JTable tblInventario;
     private javax.swing.JTextField txtCodigo;
     private javax.swing.JTextField txtExistencias;

@@ -30,12 +30,6 @@ public class Cliente extends Usuario {
         new J_Tienda(this).setVisible(true);
     }
 
-    //Nombre de este tipo de usuario; sale en la tabla de la ventana de usuarios
-    @Override
-    public String getTipo() {
-        return "Cliente";
-    }
-
     //Regresa la cesta de este cliente; la tienda y la ventana de pago trabajan con ella
     public Cesta getCesta() {
         return cesta;

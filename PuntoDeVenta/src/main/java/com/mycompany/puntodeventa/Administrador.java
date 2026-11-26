@@ -10,8 +10,7 @@ package com.mycompany.puntodeventa;
  */
 
 //Esta clase hereda de Usuario, o sea que ya trae el id, la contraseña, el nombre y los getters.
-//El administrador es el que da de alta productos, consulta el inventario, ve el reporte de ventas
-//y administra los usuarios.
+//El administrador es el que da de alta productos, consulta el inventario y ve el reporte de ventas.
 public class Administrador extends Usuario {
 
     //Constructor: se manda a llamar con new Administrador("admin", "1234", "Administrador")
@@ -26,11 +25,5 @@ public class Administrador extends Usuario {
     @Override
     public void abrirMenu() {
         new J_Administrador(this).setVisible(true);
-    }
-
-    //Nombre de este tipo de usuario; sale en la tabla de la ventana de usuarios
-    @Override
-    public String getTipo() {
-        return "Administrador";
     }
 }

@@ -23,7 +23,8 @@ import javax.swing.JOptionPane;
  * Componentes que se usan en el codigo:
  *   lblTotal         -> total a pagar
  *   rbTarjeta, rbPayPal, rbEfectivo -> botones para elegir la forma de pago. Estan en
- *                       buttonGroup1, por eso solo se puede elegir uno
+ *                       buttonGroup1, por eso solo se puede elegir uno. Al pagar solo se leen
+ *                       las cajas de la forma elegida
  *   txtNumeroTarjeta, txtTitular, txtCvv -> datos de la tarjeta
  *   txtCorreo        -> correo de la cuenta de PayPal
  *   txtEfectivo      -> con cuanto paga en efectivo
@@ -48,7 +49,6 @@ public class J_Pago extends javax.swing.JDialog {
         setLocationRelativeTo(parent); //Aparece en medio de la tienda
         //Al presionar Enter se oprime el boton Pagar
         getRootPane().setDefaultButton(btnPagar);
-        activarCampos(); //Al abrir esta elegida Tarjeta
     }
 
     /**
@@ -95,15 +95,12 @@ public class J_Pago extends javax.swing.JDialog {
         buttonGroup1.add(rbTarjeta);
         rbTarjeta.setSelected(true);
         rbTarjeta.setText("Tarjeta");
-        rbTarjeta.addActionListener(this::rbTarjetaActionPerformed);
 
         buttonGroup1.add(rbPayPal);
         rbPayPal.setText("PayPal");
-        rbPayPal.addActionListener(this::rbPayPalActionPerformed);
 
         buttonGroup1.add(rbEfectivo);
         rbEfectivo.setText("Efectivo");
-        rbEfectivo.addActionListener(this::rbEfectivoActionPerformed);
 
         jLabel3.setText("Número de tarjeta");
 
@@ -202,21 +199,6 @@ public class J_Pago extends javax.swing.JDialog {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    //Al elegir Tarjeta se activan las cajas de la tarjeta
-    private void rbTarjetaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_rbTarjetaActionPerformed
-        activarCampos();
-    }//GEN-LAST:event_rbTarjetaActionPerformed
-
-    //Al elegir PayPal se activa la caja del correo
-    private void rbPayPalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_rbPayPalActionPerformed
-        activarCampos();
-    }//GEN-LAST:event_rbPayPalActionPerformed
-
-    //Al elegir Efectivo se activa la caja del efectivo recibido
-    private void rbEfectivoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_rbEfectivoActionPerformed
-        activarCampos();
-    }//GEN-LAST:event_rbEfectivoActionPerformed
-
     //Boton Pagar: arma el pago de la forma elegida y lo manda a procesarPago()
     private void btnPagarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPagarActionPerformed
         double total = cliente.getCesta().getTotal();
@@ -263,19 +245,6 @@ public class J_Pago extends javax.swing.JDialog {
     private void btnCancelarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelarActionPerformed
         this.dispose();
     }//GEN-LAST:event_btnCancelarActionPerformed
-
-    //Deja escribir solo en las cajas de la forma de pago elegida (las demas se ven grises)
-    private void activarCampos() {
-        boolean tarjeta = rbTarjeta.isSelected();
-        boolean paypal = rbPayPal.isSelected();
-        boolean efectivo = rbEfectivo.isSelected();
-
-        txtNumeroTarjeta.setEnabled(tarjeta);
-        txtTitular.setEnabled(tarjeta);
-        txtCvv.setEnabled(tarjeta);
-        txtCorreo.setEnabled(paypal);
-        txtEfectivo.setEnabled(efectivo);
-    }
 
     //Arma el texto del ticket: folio y fecha de la venta, lo que se compro y al final el comprobante del pago
     private String armarTicket(Venta venta, Pago pago) {

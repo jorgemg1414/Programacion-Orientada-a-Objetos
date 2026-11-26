@@ -30,22 +30,11 @@
               <Group type="103" groupAlignment="0" attributes="0">
                   <Component id="jLabel1" min="-2" max="-2" attributes="0"/>
                   <Component id="jScrollPane1" min="-2" pref="600" max="-2" attributes="0"/>
-                  <Component id="jLabel2" min="-2" max="-2" attributes="0"/>
                   <Group type="102" attributes="0">
-                      <Group type="103" groupAlignment="0" attributes="0">
-                          <Component id="lblNumeroVentas" min="-2" max="-2" attributes="0"/>
-                          <Component id="lblPiezas" min="-2" max="-2" attributes="0"/>
-                          <Component id="lblTotalVendido" min="-2" max="-2" attributes="0"/>
-                      </Group>
-                      <EmptySpace min="-2" pref="60" max="-2" attributes="0"/>
-                      <Group type="103" groupAlignment="0" attributes="0">
-                          <Component id="lblTarjeta" min="-2" max="-2" attributes="0"/>
-                          <Component id="lblPayPal" min="-2" max="-2" attributes="0"/>
-                          <Component id="lblEfectivo" min="-2" max="-2" attributes="0"/>
-                      </Group>
+                      <Component id="lblTotalVendido" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace max="32767" attributes="0"/>
+                      <Component id="btnCerrar" min="-2" max="-2" attributes="0"/>
                   </Group>
-                  <Component id="lblMasVendido" min="-2" max="-2" attributes="0"/>
-                  <Component id="btnCerrar" alignment="1" min="-2" max="-2" attributes="0"/>
               </Group>
               <EmptySpace min="-2" pref="25" max="-2" attributes="0"/>
           </Group>
@@ -59,26 +48,10 @@
               <EmptySpace min="-2" pref="12" max="-2" attributes="0"/>
               <Component id="jScrollPane1" min="-2" pref="200" max="-2" attributes="0"/>
               <EmptySpace min="-2" pref="18" max="-2" attributes="0"/>
-              <Component id="jLabel2" min="-2" max="-2" attributes="0"/>
-              <EmptySpace min="-2" pref="10" max="-2" attributes="0"/>
-              <Group type="103" groupAlignment="3" attributes="0">
-                  <Component id="lblNumeroVentas" alignment="3" min="-2" max="-2" attributes="0"/>
-                  <Component id="lblTarjeta" alignment="3" min="-2" max="-2" attributes="0"/>
-              </Group>
-              <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
-              <Group type="103" groupAlignment="3" attributes="0">
-                  <Component id="lblPiezas" alignment="3" min="-2" max="-2" attributes="0"/>
-                  <Component id="lblPayPal" alignment="3" min="-2" max="-2" attributes="0"/>
-              </Group>
-              <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
               <Group type="103" groupAlignment="3" attributes="0">
                   <Component id="lblTotalVendido" alignment="3" min="-2" max="-2" attributes="0"/>
-                  <Component id="lblEfectivo" alignment="3" min="-2" max="-2" attributes="0"/>
+                  <Component id="btnCerrar" alignment="3" min="-2" max="-2" attributes="0"/>
               </Group>
-              <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
-              <Component id="lblMasVendido" min="-2" max="-2" attributes="0"/>
-              <EmptySpace min="-2" pref="18" max="-2" attributes="0"/>
-              <Component id="btnCerrar" min="-2" max="-2" attributes="0"/>
               <EmptySpace min="-2" pref="20" max="-2" attributes="0"/>
           </Group>
       </Group>
@@ -153,50 +126,12 @@
         </Component>
       </SubComponents>
     </Container>
-    <Component class="javax.swing.JLabel" name="jLabel2">
-      <Properties>
-        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-          <Font name="Segoe UI" size="14" style="1"/>
-        </Property>
-        <Property name="text" type="java.lang.String" value="Resumen"/>
-      </Properties>
-    </Component>
-    <Component class="javax.swing.JLabel" name="lblNumeroVentas">
-      <Properties>
-        <Property name="text" type="java.lang.String" value="Ventas realizadas: 0"/>
-      </Properties>
-    </Component>
-    <Component class="javax.swing.JLabel" name="lblPiezas">
-      <Properties>
-        <Property name="text" type="java.lang.String" value="Piezas vendidas: 0"/>
-      </Properties>
-    </Component>
     <Component class="javax.swing.JLabel" name="lblTotalVendido">
       <Properties>
         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
           <Font name="Segoe UI" size="14" style="1"/>
         </Property>
         <Property name="text" type="java.lang.String" value="Total vendido: $0.00"/>
-      </Properties>
-    </Component>
-    <Component class="javax.swing.JLabel" name="lblTarjeta">
-      <Properties>
-        <Property name="text" type="java.lang.String" value="Tarjeta: $0.00"/>
-      </Properties>
-    </Component>
-    <Component class="javax.swing.JLabel" name="lblPayPal">
-      <Properties>
-        <Property name="text" type="java.lang.String" value="PayPal: $0.00"/>
-      </Properties>
-    </Component>
-    <Component class="javax.swing.JLabel" name="lblEfectivo">
-      <Properties>
-        <Property name="text" type="java.lang.String" value="Efectivo: $0.00"/>
-      </Properties>
-    </Component>
-    <Component class="javax.swing.JLabel" name="lblMasVendido">
-      <Properties>
-        <Property name="text" type="java.lang.String" value="Producto m&#xe1;s vendido: -"/>
       </Properties>
     </Component>
     <Component class="javax.swing.JButton" name="btnCerrar">
