@@ -4,8 +4,15 @@
  */
 package com.mycompany.puntodeventa;
 
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.Font;
 import javax.swing.ImageIcon;
+import javax.swing.JButton;
+import javax.swing.JLabel;
 import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JTextField;
 import javax.swing.ListSelectionModel;
 import javax.swing.table.DefaultTableModel;
 
@@ -14,30 +21,46 @@ import javax.swing.table.DefaultTableModel;
  * @author jorge
  */
 
-/*Ventana de la tienda. Se abre cuando inicia sesion un Cliente.
- * Aqui el cliente ve los productos, los agrega a su cesta, los quita y va a pagar.
+/*Ventana de la tienda Nodora. Se abre cuando inicia sesion un Cliente.
+ * Del lado izquierdo esta el menu con el logo, que siempre se ve; del lado derecho se ve la lista
+ * de productos o la cesta, segun el boton del menu que se oprima.
  * El diseño esta en J_Tienda.form (hecho con la paleta de NetBeans). Con ese archivo NetBeans
  * genera solo initComponents() y la lista de variables del final, por eso no se editan a mano.
+ * Los paneles usan Null Layout: cada componente se acomoda con setBounds(x, y, ancho, alto),
+ * igual que en VentanaLogin.
  *
  * Componentes que se usan en el codigo:
- *   lblSesion       -> muestra el nombre del cliente que entro
- *   tblProductos    -> tabla con los productos del inventario (dentro de jScrollPane1)
- *   lblImagen       -> foto del producto seleccionado en la tabla (un JLabel puede mostrar una imagen)
- *   lblNombreProducto, lblDetalleProducto -> nombre, precio y existencias del producto seleccionado
- *   txtCantidad     -> cuantas piezas quiere agregar
- *   btnAgregar      -> agrega a la cesta el producto seleccionado
- *   tblCesta        -> tabla con lo que lleva en la cesta (dentro de jScrollPane2)
- *   btnQuitar       -> quita de la cesta el renglon seleccionado
- *   lblTotal        -> total a pagar de la cesta
- *   btnPagar        -> abre la ventana de pago (J_Pago)
- *   btnCerrarSesion -> regresa al inicio de sesion
- * Los jLabel son solo los textos fijos de la ventana.
- * Los iconos de los botones Agregar y Pagar se pusieron en NetBeans con la propiedad icon.
+ *   lblSesion          -> saludo con el nombre del cliente
+ *   btnInicio          -> muestra todos los productos
+ *   btnBebidas, btnBotanas, btnGalletas, btnLacteos, btnPanaderia -> muestran solo esa categoria
+ *   btnCesta           -> muestra la cesta; su texto dice cuantas piezas lleva el cliente
+ *   btnCerrarSesion    -> regresa al inicio de sesion
+ *   panelCatalogo      -> panel con el buscador y la lista de productos
+ *   txtBuscar, btnBuscar -> buscador por nombre
+ *   lblTitulo          -> dice que se esta viendo: todos, una categoria o lo que se busco
+ *   lblMensaje         -> avisa lo ultimo que se agrego a la cesta
+ *   scrollProductos    -> JScrollPane para bajar en la lista; adentro tiene panelProductos
+ *   panelProductos     -> aqui van los renglones de los productos. Se hacen con codigo en
+ *                         crearRenglon() porque cambian segun los productos que haya
+ *   panelCesta         -> panel con la cesta. Esta en el mismo lugar que panelCatalogo y con
+ *                         setVisible se escoge cual de los dos se ve
+ *   tblCesta           -> tabla con lo que lleva en la cesta (dentro de jScrollPane1)
+ *   btnQuitar          -> quita de la cesta el renglon seleccionado
+ *   btnSeguirComprando -> regresa a la lista de productos
+ *   lblTotal           -> total a pagar de la cesta
+ *   btnPagar           -> abre la ventana de pago (J_Pago)
+ * Componentes que solo son del diseño: panelMenu (menu azul de la izquierda), lblLogo (imagen
+ * logo_nodora.png en su propiedad icon), panelContenido (lado derecho, ahi estan los dos paneles)
+ * y los jLabel con los textos fijos.
  * Todas las imagenes estan en la carpeta src/main/resources/imagenes del proyecto.
  */
 public class J_Tienda extends javax.swing.JFrame {
 
     private Cliente cliente; //El cliente que inicio sesion; de aqui se saca su cesta
+
+    //Filtros de la lista de productos. Cuando estan vacios ("") se muestran todos
+    private String categoriaElegida = ""; //Categoria elegida en el menu, ej. "Bebidas"
+    private String busqueda = "";         //Lo que se escribio en el buscador
 
     /**
      * Creates new form J_Tienda
@@ -46,17 +69,13 @@ public class J_Tienda extends javax.swing.JFrame {
     public J_Tienda(Cliente cliente) {
         initComponents();
         this.cliente = cliente;
-        lblSesion.setText("Cliente: " + cliente.getNombre());
-        //En cada tabla solo se puede seleccionar un renglon a la vez
-        tblProductos.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        lblSesion.setText("Hola, " + cliente.getNombre());
+        //En la tabla de la cesta solo se puede seleccionar un renglon a la vez
         tblCesta.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-        //Cada vez que cambia el renglon seleccionado en la tabla de productos se muestra su foto.
-        //addListSelectionListener es como addActionListener, pero para la seleccion de una tabla;
-        //e -> ... es una lambda, igual que las de los menus de mavenproject1
-        tblProductos.getSelectionModel().addListSelectionListener(e -> mostrarProductoSeleccionado());
-        //Al presionar Enter se oprime el boton Agregar a la cesta
-        getRootPane().setDefaultButton(btnAgregar);
-        actualizarTablas();
+        //Con la rueda del mouse baja de 16 en 16 pixeles (si no, baja de 1 en 1 y es muy lento)
+        scrollProductos.getVerticalScrollBar().setUnitIncrement(16);
+        mostrarCesta(); //Pone el total y el numero de piezas en el boton Mi cesta
+        verCatalogo();  //Al abrir se ven todos los productos
     }
 
     /**
@@ -68,76 +87,141 @@ public class J_Tienda extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jLabel1 = new javax.swing.JLabel();
+        panelMenu = new javax.swing.JPanel();
+        lblLogo = new javax.swing.JLabel();
         lblSesion = new javax.swing.JLabel();
+        btnInicio = new javax.swing.JButton();
+        jLabel1 = new javax.swing.JLabel();
+        btnBebidas = new javax.swing.JButton();
+        btnBotanas = new javax.swing.JButton();
+        btnGalletas = new javax.swing.JButton();
+        btnLacteos = new javax.swing.JButton();
+        btnPanaderia = new javax.swing.JButton();
+        btnCesta = new javax.swing.JButton();
+        btnCerrarSesion = new javax.swing.JButton();
+        panelContenido = new javax.swing.JPanel();
+        panelCatalogo = new javax.swing.JPanel();
+        txtBuscar = new javax.swing.JTextField();
+        btnBuscar = new javax.swing.JButton();
+        lblTitulo = new javax.swing.JLabel();
+        lblMensaje = new javax.swing.JLabel();
+        scrollProductos = new javax.swing.JScrollPane();
+        panelProductos = new javax.swing.JPanel();
+        panelCesta = new javax.swing.JPanel();
         jLabel2 = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
-        tblProductos = new javax.swing.JTable();
-        lblImagen = new javax.swing.JLabel();
-        lblNombreProducto = new javax.swing.JLabel();
-        lblDetalleProducto = new javax.swing.JLabel();
-        jLabel3 = new javax.swing.JLabel();
-        txtCantidad = new javax.swing.JTextField();
-        btnAgregar = new javax.swing.JButton();
-        jLabel4 = new javax.swing.JLabel();
-        jScrollPane2 = new javax.swing.JScrollPane();
         tblCesta = new javax.swing.JTable();
         btnQuitar = new javax.swing.JButton();
+        btnSeguirComprando = new javax.swing.JButton();
         lblTotal = new javax.swing.JLabel();
         btnPagar = new javax.swing.JButton();
-        btnCerrarSesion = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Punto de Venta - Tienda");
         setResizable(false);
 
-        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        jLabel1.setText("Tienda");
+        panelMenu.setBackground(new java.awt.Color(27, 42, 65));
+        panelMenu.setLayout(null);
 
-        lblSesion.setText("Cliente:");
+        lblLogo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/logo_nodora.png"))); // NOI18N
+        panelMenu.add(lblLogo);
+        lblLogo.setBounds(20, 22, 170, 56);
 
-        jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jLabel2.setText("Productos");
+        lblSesion.setForeground(new java.awt.Color(176, 190, 210));
+        lblSesion.setText("Hola, cliente");
+        panelMenu.add(lblSesion);
+        lblSesion.setBounds(24, 88, 170, 20);
 
-        tblProductos.setModel(new javax.swing.table.DefaultTableModel(
-            new Object [][] {
+        btnInicio.setText("Inicio");
+        btnInicio.addActionListener(this::btnInicioActionPerformed);
+        panelMenu.add(btnInicio);
+        btnInicio.setBounds(20, 126, 170, 32);
 
-            },
-            new String [] {
-                "Código", "Nombre", "Precio", "Existencias"
-            }
-        ) {
-            boolean[] canEdit = new boolean [] {
-                false, false, false, false
-            };
+        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(176, 190, 210));
+        jLabel1.setText("Categorías");
+        panelMenu.add(jLabel1);
+        jLabel1.setBounds(24, 178, 160, 18);
 
-            public boolean isCellEditable(int rowIndex, int columnIndex) {
-                return canEdit [columnIndex];
-            }
-        });
-        jScrollPane1.setViewportView(tblProductos);
-        if (tblProductos.getColumnModel().getColumnCount() > 0) {
-            tblProductos.getColumnModel().getColumn(0).setPreferredWidth(65);
-            tblProductos.getColumnModel().getColumn(1).setPreferredWidth(160);
-            tblProductos.getColumnModel().getColumn(2).setPreferredWidth(75);
-            tblProductos.getColumnModel().getColumn(3).setPreferredWidth(100);
-        }
+        btnBebidas.setText("Bebidas");
+        btnBebidas.addActionListener(this::btnBebidasActionPerformed);
+        panelMenu.add(btnBebidas);
+        btnBebidas.setBounds(20, 200, 170, 30);
 
-        lblNombreProducto.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        lblNombreProducto.setText("Selecciona un producto");
+        btnBotanas.setText("Botanas");
+        btnBotanas.addActionListener(this::btnBotanasActionPerformed);
+        panelMenu.add(btnBotanas);
+        btnBotanas.setBounds(20, 236, 170, 30);
 
-        lblDetalleProducto.setText("para ver su foto");
+        btnGalletas.setText("Galletas");
+        btnGalletas.addActionListener(this::btnGalletasActionPerformed);
+        panelMenu.add(btnGalletas);
+        btnGalletas.setBounds(20, 272, 170, 30);
 
-        jLabel3.setText("Cantidad");
+        btnLacteos.setText("Lácteos");
+        btnLacteos.addActionListener(this::btnLacteosActionPerformed);
+        panelMenu.add(btnLacteos);
+        btnLacteos.setBounds(20, 308, 170, 30);
 
-        txtCantidad.setText("1");
+        btnPanaderia.setText("Panadería");
+        btnPanaderia.addActionListener(this::btnPanaderiaActionPerformed);
+        panelMenu.add(btnPanaderia);
+        btnPanaderia.setBounds(20, 344, 170, 30);
 
-        btnAgregar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/carrito.png"))); // NOI18N
-        btnAgregar.setText("Agregar a la cesta");
-        btnAgregar.addActionListener(this::btnAgregarActionPerformed);
+        btnCesta.setText("Mi cesta (0)");
+        btnCesta.addActionListener(this::btnCestaActionPerformed);
+        panelMenu.add(btnCesta);
+        btnCesta.setBounds(20, 402, 170, 32);
 
-        jLabel4.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jLabel4.setText("Mi cesta");
+        btnCerrarSesion.setText("Cerrar sesión");
+        btnCerrarSesion.addActionListener(this::btnCerrarSesionActionPerformed);
+        panelMenu.add(btnCerrarSesion);
+        btnCerrarSesion.setBounds(20, 588, 170, 32);
+
+        panelContenido.setLayout(null);
+
+        panelCatalogo.setBackground(new java.awt.Color(238, 240, 243));
+        panelCatalogo.setLayout(null);
+
+        txtBuscar.addActionListener(this::txtBuscarActionPerformed);
+        panelCatalogo.add(txtBuscar);
+        txtBuscar.setBounds(25, 22, 690, 32);
+
+        btnBuscar.setText("Buscar");
+        btnBuscar.addActionListener(this::btnBuscarActionPerformed);
+        panelCatalogo.add(btnBuscar);
+        btnBuscar.setBounds(725, 22, 100, 32);
+
+        lblTitulo.setFont(new java.awt.Font("Segoe UI", 1, 22)); // NOI18N
+        lblTitulo.setForeground(new java.awt.Color(27, 42, 65));
+        lblTitulo.setText("Todos los productos");
+        panelCatalogo.add(lblTitulo);
+        lblTitulo.setBounds(25, 70, 400, 30);
+
+        lblMensaje.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        lblMensaje.setForeground(new java.awt.Color(30, 130, 90));
+        lblMensaje.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        panelCatalogo.add(lblMensaje);
+        lblMensaje.setBounds(430, 76, 395, 22);
+
+        panelProductos.setBackground(new java.awt.Color(238, 240, 243));
+        panelProductos.setLayout(null);
+        scrollProductos.setViewportView(panelProductos);
+
+        panelCatalogo.add(scrollProductos);
+        scrollProductos.setBounds(25, 110, 800, 512);
+
+        panelContenido.add(panelCatalogo);
+        panelCatalogo.setBounds(0, 0, 850, 640);
+
+        panelCesta.setBackground(new java.awt.Color(238, 240, 243));
+        panelCesta.setLayout(null);
+
+        jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 22)); // NOI18N
+        jLabel2.setForeground(new java.awt.Color(27, 42, 65));
+        jLabel2.setText("Mi cesta");
+        panelCesta.add(jLabel2);
+        jLabel2.setBounds(25, 22, 400, 32);
 
         tblCesta.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -155,143 +239,117 @@ public class J_Tienda extends javax.swing.JFrame {
                 return canEdit [columnIndex];
             }
         });
-        jScrollPane2.setViewportView(tblCesta);
+        tblCesta.setFillsViewportHeight(true);
+        jScrollPane1.setViewportView(tblCesta);
         if (tblCesta.getColumnModel().getColumnCount() > 0) {
-            tblCesta.getColumnModel().getColumn(0).setPreferredWidth(160);
-            tblCesta.getColumnModel().getColumn(1).setPreferredWidth(75);
-            tblCesta.getColumnModel().getColumn(2).setPreferredWidth(75);
-            tblCesta.getColumnModel().getColumn(3).setPreferredWidth(90);
+            tblCesta.getColumnModel().getColumn(0).setPreferredWidth(380);
+            tblCesta.getColumnModel().getColumn(1).setPreferredWidth(120);
+            tblCesta.getColumnModel().getColumn(2).setPreferredWidth(140);
+            tblCesta.getColumnModel().getColumn(3).setPreferredWidth(160);
         }
+
+        panelCesta.add(jScrollPane1);
+        jScrollPane1.setBounds(25, 70, 800, 430);
 
         btnQuitar.setText("Quitar producto");
         btnQuitar.addActionListener(this::btnQuitarActionPerformed);
+        panelCesta.add(btnQuitar);
+        btnQuitar.setBounds(25, 516, 150, 32);
 
-        lblTotal.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
+        btnSeguirComprando.setText("Seguir comprando");
+        btnSeguirComprando.addActionListener(this::btnSeguirComprandoActionPerformed);
+        panelCesta.add(btnSeguirComprando);
+        btnSeguirComprando.setBounds(185, 516, 160, 32);
+
+        lblTotal.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        lblTotal.setForeground(new java.awt.Color(27, 42, 65));
         lblTotal.setText("Total: $0.00");
+        lblTotal.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        panelCesta.add(lblTotal);
+        lblTotal.setBounds(420, 516, 260, 32);
 
-        btnPagar.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        btnPagar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/pagar.png"))); // NOI18N
         btnPagar.setText("Pagar");
         btnPagar.addActionListener(this::btnPagarActionPerformed);
+        panelCesta.add(btnPagar);
+        btnPagar.setBounds(695, 516, 130, 32);
 
-        btnCerrarSesion.setText("Cerrar sesión");
-        btnCerrarSesion.addActionListener(this::btnCerrarSesionActionPerformed);
+        panelContenido.add(panelCesta);
+        panelCesta.setBounds(0, 0, 850, 640);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(20, 20, 20)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(jLabel1)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(lblSesion))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel2)
-                            .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 400, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addGroup(layout.createSequentialGroup()
-                                .addComponent(lblImagen, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(12, 12, 12)
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(lblNombreProducto, javax.swing.GroupLayout.PREFERRED_SIZE, 288, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(lblDetalleProducto, javax.swing.GroupLayout.PREFERRED_SIZE, 288, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addGroup(layout.createSequentialGroup()
-                                        .addComponent(jLabel3)
-                                        .addGap(10, 10, 10)
-                                        .addComponent(txtCantidad, javax.swing.GroupLayout.PREFERRED_SIZE, 60, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addGap(10, 10, 10)
-                                        .addComponent(btnAgregar))))
-                            .addComponent(btnCerrarSesion))
-                        .addGap(25, 25, 25)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel4)
-                            .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 400, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addGroup(layout.createSequentialGroup()
-                                .addComponent(btnQuitar)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(lblTotal))
-                            .addComponent(btnPagar, javax.swing.GroupLayout.Alignment.TRAILING))))
-                .addGap(20, 20, 20))
+                .addComponent(panelMenu, javax.swing.GroupLayout.PREFERRED_SIZE, 210, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(panelContenido, javax.swing.GroupLayout.PREFERRED_SIZE, 850, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGap(20, 20, 20)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel1)
-                    .addComponent(lblSesion))
-                .addGap(18, 18, 18)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel2)
-                    .addComponent(jLabel4))
-                .addGap(8, 8, 8)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 220, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 220, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(12, 12, 12)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(lblImagen, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(lblNombreProducto)
-                        .addGap(4, 4, 4)
-                        .addComponent(lblDetalleProducto)
-                        .addGap(14, 14, 14)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jLabel3)
-                            .addComponent(txtCantidad, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(btnAgregar)))
-                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                        .addComponent(btnQuitar)
-                        .addComponent(lblTotal)))
-                .addGap(18, 18, 18)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btnCerrarSesion)
-                    .addComponent(btnPagar))
-                .addGap(20, 20, 20))
+            .addComponent(panelMenu, javax.swing.GroupLayout.PREFERRED_SIZE, 640, javax.swing.GroupLayout.PREFERRED_SIZE)
+            .addComponent(panelContenido, javax.swing.GroupLayout.PREFERRED_SIZE, 640, javax.swing.GroupLayout.PREFERRED_SIZE)
         );
 
         pack();
         setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
-    //Boton Agregar a la cesta: agrega el producto seleccionado con la cantidad escrita
-    private void btnAgregarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAgregarActionPerformed
-        //getSelectedRow() regresa el numero del renglon seleccionado, o -1 si no hay ninguno
-        int fila = tblProductos.getSelectedRow();
-        if (fila == -1) {
-            JOptionPane.showMessageDialog(this, "Selecciona un producto de la tabla");
-            return;
-        }
+    //Menu Inicio: muestra todos los productos
+    private void btnInicioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnInicioActionPerformed
+        elegirCategoria("");
+    }//GEN-LAST:event_btnInicioActionPerformed
 
-        int cantidad;
-        try {
-            cantidad = Integer.parseInt(txtCantidad.getText().trim());
-        } catch (NumberFormatException e) {
-            JOptionPane.showMessageDialog(this, "La cantidad debe ser un número entero, por ejemplo 2");
-            return;
-        }
+    //Menu Bebidas: muestra solo las bebidas. Los otros botones de categoria hacen lo mismo con la suya
+    private void btnBebidasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBebidasActionPerformed
+        elegirCategoria("Bebidas");
+    }//GEN-LAST:event_btnBebidasActionPerformed
 
-        if (cantidad <= 0) {
-            JOptionPane.showMessageDialog(this, "La cantidad debe ser mayor a 0");
-            return;
-        }
+    //Menu Botanas: muestra solo las botanas
+    private void btnBotanasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBotanasActionPerformed
+        elegirCategoria("Botanas");
+    }//GEN-LAST:event_btnBotanasActionPerformed
 
-        //Los renglones de la tabla estan en el mismo orden que listaProductos,
-        //asi que el renglon seleccionado es la posicion del producto en la lista
-        Producto producto = PuntoDeVenta.listaProductos.get(fila);
+    //Menu Galletas: muestra solo las galletas
+    private void btnGalletasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGalletasActionPerformed
+        elegirCategoria("Galletas");
+    }//GEN-LAST:event_btnGalletasActionPerformed
 
-        //agregarProducto regresa false si no alcanzan las existencias
-        if (cliente.getCesta().agregarProducto(producto, cantidad)) {
-            mostrarCesta();
-            txtCantidad.setText("1"); //Se regresa a 1 para el siguiente producto
-        } else {
-            JOptionPane.showMessageDialog(this, "No hay suficientes existencias de " + producto.getNombre()
-                    + "\nEn inventario hay " + producto.getExistencias() + " piezas (contando las que ya llevas en la cesta)");
-        }
-    }//GEN-LAST:event_btnAgregarActionPerformed
+    //Menu Lacteos: muestra solo los lacteos
+    private void btnLacteosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLacteosActionPerformed
+        elegirCategoria("Lácteos");
+    }//GEN-LAST:event_btnLacteosActionPerformed
+
+    //Menu Panaderia: muestra solo el pan
+    private void btnPanaderiaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPanaderiaActionPerformed
+        elegirCategoria("Panadería");
+    }//GEN-LAST:event_btnPanaderiaActionPerformed
+
+    //Menu Mi cesta: esconde la lista de productos y muestra la cesta
+    private void btnCestaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCestaActionPerformed
+        panelCatalogo.setVisible(false);
+        panelCesta.setVisible(true);
+    }//GEN-LAST:event_btnCestaActionPerformed
+
+    //Menu Cerrar sesion: vacia la cesta, abre otra vez el inicio de sesion y cierra esta ventana
+    private void btnCerrarSesionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCerrarSesionActionPerformed
+        //Lo que no se pago se quita de la cesta. Si se quedara guardado, otro cliente podria
+        //comprar esas piezas mientras tanto y al regresar esta cesta tendria mas de las que hay
+        cliente.getCesta().vaciar();
+        new J_InicioSesion().setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_btnCerrarSesionActionPerformed
+
+    //Boton Buscar: muestra los productos que tienen en su nombre el texto escrito
+    private void btnBuscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscarActionPerformed
+        busqueda = txtBuscar.getText().trim();
+        categoriaElegida = ""; //Se busca en todos los productos, sin importar la categoria
+        verCatalogo();
+    }//GEN-LAST:event_btnBuscarActionPerformed
+
+    //Al presionar Enter en el buscador se busca, como si se oprimiera el boton Buscar
+    private void txtBuscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtBuscarActionPerformed
+        btnBuscar.doClick(); //doClick() oprime el boton desde el codigo
+    }//GEN-LAST:event_txtBuscarActionPerformed
 
     //Boton Quitar producto: quita de la cesta el renglon seleccionado
     private void btnQuitarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnQuitarActionPerformed
@@ -306,6 +364,11 @@ public class J_Tienda extends javax.swing.JFrame {
         mostrarCesta();
     }//GEN-LAST:event_btnQuitarActionPerformed
 
+    //Boton Seguir comprando: regresa a la lista con todos los productos
+    private void btnSeguirComprandoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSeguirComprandoActionPerformed
+        elegirCategoria("");
+    }//GEN-LAST:event_btnSeguirComprandoActionPerformed
+
     //Boton Pagar: revisa que la cesta tenga algo y abre la ventana de pago
     private void btnPagarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPagarActionPerformed
         if (cliente.getCesta().estaVacia()) {
@@ -316,54 +379,169 @@ public class J_Tienda extends javax.swing.JFrame {
         //J_Pago es modal: el programa se queda esperando en esta linea hasta que se cierre
         new J_Pago(this, cliente).setVisible(true);
 
-        //Ya se pago o se cancelo. Se vuelven a llenar las tablas: si se pago, bajan las
-        //existencias y la cesta queda vacia
-        actualizarTablas();
+        //Ya se pago o se cancelo. Se vuelve a llenar la cesta: si se pago, queda vacia
+        mostrarCesta();
+        //Si se pago, bajaron las existencias, asi que se regresa a la lista para verlas al dia
+        if (cliente.getCesta().estaVacia()) {
+            elegirCategoria("");
+        }
     }//GEN-LAST:event_btnPagarActionPerformed
 
-    //Boton Cerrar sesion: vacia la cesta, abre otra vez el inicio de sesion y cierra esta ventana
-    private void btnCerrarSesionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCerrarSesionActionPerformed
-        //Lo que no se pago se quita de la cesta. Si se quedara guardado, otro cliente podria
-        //comprar esas piezas mientras tanto y al regresar esta cesta tendria mas de las que hay
-        cliente.getCesta().vaciar();
-        new J_InicioSesion().setVisible(true);
-        this.dispose();
-    }//GEN-LAST:event_btnCerrarSesionActionPerformed
-
-    //Vuelve a llenar las dos tablas y el total. Se usa al abrir la tienda y despues de pagar
-    private void actualizarTablas() {
-        mostrarProductos();
-        mostrarCesta();
+    //Cambia la categoria de la lista. Al elegir una categoria se borra lo que se habia buscado
+    private void elegirCategoria(String categoria) {
+        categoriaElegida = categoria;
+        busqueda = "";
+        txtBuscar.setText("");
+        verCatalogo();
     }
 
-    //Llena la tabla de productos con PuntoDeVenta.listaProductos
+    //Muestra la lista de productos (y esconde la cesta) con los productos que pasan los filtros
+    private void verCatalogo() {
+        panelCesta.setVisible(false);
+        panelCatalogo.setVisible(true);
+        lblMensaje.setText("");
+
+        //El titulo dice que se esta viendo
+        if (!busqueda.isEmpty()) {
+            lblTitulo.setText("Resultados para \"" + busqueda + "\"");
+        } else if (!categoriaElegida.isEmpty()) {
+            lblTitulo.setText(categoriaElegida);
+        } else {
+            lblTitulo.setText("Todos los productos");
+        }
+
+        mostrarProductos();
+    }
+
+    //Pone en panelProductos un renglon por cada producto que pase los filtros, uno debajo de otro
     private void mostrarProductos() {
-        //El modelo es el que guarda los renglones de la tabla
-        DefaultTableModel modelo = (DefaultTableModel) tblProductos.getModel();
-        modelo.setRowCount(0); //Se borran los renglones viejos para que no se repitan
+        //Se quitan los renglones viejos para que no se repitan (como setRowCount(0) en las tablas)
+        panelProductos.removeAll();
+        int contador = 0; //Cuantos productos se han puesto
 
         for (int i = 0; i < PuntoDeVenta.listaProductos.size(); i++) {
             Producto contenedor = PuntoDeVenta.listaProductos.get(i);
 
-            //Cada renglon es un arreglo con un dato por columna
-            modelo.addRow(new Object[]{
-                contenedor.getCodigo(),
-                contenedor.getNombre(),
-                "$" + String.format("%.2f", contenedor.getPrecio()),
-                contenedor.getExistencias()
-            });
+            //Si no se eligio categoria entran todos; si se eligio, solo los de esa categoria
+            boolean coincideCategoria = categoriaElegida.isEmpty() || contenedor.getCategoria().equals(categoriaElegida);
+            //contains revisa si el nombre tiene el texto buscado. Todo se pasa a minusculas para que
+            //"pan" encuentre "Pan de caja". Si no se busco nada, busqueda es "" y entran todos
+            boolean coincideBusqueda = contenedor.getNombre().toLowerCase().contains(busqueda.toLowerCase());
+
+            if (coincideCategoria && coincideBusqueda) {
+                JPanel renglon = crearRenglon(contenedor);
+                panelProductos.add(renglon);
+                //Cada renglon mide 120 de alto y se deja 10 de espacio, por eso cada uno va 130 mas abajo
+                renglon.setBounds(0, contador * 130, 770, 120);
+                contador++;
+            }
+        }
+
+        //Si ningun producto paso los filtros se avisa en lugar de dejar la lista vacia
+        if (contador == 0) {
+            JLabel lblVacio = new JLabel("No hay productos que coincidan con la búsqueda");
+            panelProductos.add(lblVacio);
+            lblVacio.setBounds(10, 10, 500, 30);
+        }
+
+        //Como panelProductos no tiene layout, se le dice cuanto mide para que el JScrollPane sepa hasta donde bajar
+        panelProductos.setPreferredSize(new Dimension(770, contador * 130));
+        //revalidate() y repaint() le avisan a Java que el panel cambio para que lo vuelva a acomodar y dibujar
+        panelProductos.revalidate();
+        panelProductos.repaint();
+    }
+
+    /*Arma el renglon de un producto con codigo, igual que en VentanaHola y VentanaLogin:
+     * un JPanel sin layout (setLayout(null)) donde cada componente se acomoda con setBounds.
+     * El renglon mide 770 de ancho por 120 de alto.
+     */
+    private JPanel crearRenglon(Producto producto) {
+        JPanel renglon = new JPanel();
+        renglon.setLayout(null);
+        renglon.setBackground(Color.WHITE);
+
+        //Foto del producto. getResource busca el archivo en src/main/resources/imagenes; si no lo
+        //encuentra regresa null y se usa la imagen de "Sin imagen" para que el programa no truene
+        java.net.URL ruta = getClass().getResource("/imagenes/" + producto.getImagen());
+        if (ruta == null) {
+            ruta = getClass().getResource("/imagenes/sin_imagen.png");
+        }
+        JLabel lblFoto = new JLabel(new ImageIcon(ruta));
+        lblFoto.setBounds(10, 10, 100, 100);
+
+        JLabel lblNombre = new JLabel(producto.getNombre());
+        lblNombre.setFont(new Font("Segoe UI", Font.BOLD, 16));
+        lblNombre.setBounds(130, 15, 350, 24);
+
+        JLabel lblPrecio = new JLabel("$" + String.format("%.2f", producto.getPrecio()));
+        lblPrecio.setFont(new Font("Segoe UI", Font.BOLD, 22));
+        lblPrecio.setForeground(new Color(27, 42, 65));
+        lblPrecio.setBounds(130, 42, 200, 30);
+
+        JLabel lblExistencias = new JLabel("Existencias: " + producto.getExistencias());
+        lblExistencias.setBounds(130, 80, 200, 20);
+
+        JLabel lblCantidad = new JLabel("Cantidad");
+        lblCantidad.setBounds(500, 46, 60, 28);
+
+        JTextField txtCantidad = new JTextField("1");
+        txtCantidad.setBounds(565, 46, 50, 28);
+
+        JButton btnAgregar = new JButton("Agregar");
+        btnAgregar.setBounds(630, 44, 120, 32);
+        //Como las casillas del Tres en linea: a cada boton se le pone su accion, y la lambda
+        //se acuerda de SU producto y de SU caja de cantidad
+        btnAgregar.addActionListener(e -> agregarALaCesta(producto, txtCantidad));
+
+        renglon.add(lblFoto);
+        renglon.add(lblNombre);
+        renglon.add(lblPrecio);
+        renglon.add(lblExistencias);
+        renglon.add(lblCantidad);
+        renglon.add(txtCantidad);
+        renglon.add(btnAgregar);
+        return renglon;
+    }
+
+    /*Agrega a la cesta las piezas que se escribieron en el renglon. Es lo mismo que hacia antes
+     * el boton Agregar a la cesta, pero ahora cada renglon manda su producto y su caja de cantidad
+     */
+    private void agregarALaCesta(Producto producto, JTextField txtCantidad) {
+        int cantidad;
+        try {
+            cantidad = Integer.parseInt(txtCantidad.getText().trim());
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this, "La cantidad debe ser un número entero, por ejemplo 2");
+            return;
+        }
+
+        if (cantidad <= 0) {
+            JOptionPane.showMessageDialog(this, "La cantidad debe ser mayor a 0");
+            return;
+        }
+
+        //agregarProducto regresa false si no alcanzan las existencias
+        if (cliente.getCesta().agregarProducto(producto, cantidad)) {
+            mostrarCesta(); //Se actualizan la tabla, el total y el numero del boton Mi cesta
+            txtCantidad.setText("1"); //Se regresa a 1 para la siguiente vez
+            lblMensaje.setText("Agregaste " + cantidad + " de " + producto.getNombre() + " a tu cesta");
+        } else {
+            JOptionPane.showMessageDialog(this, "No hay suficientes existencias de " + producto.getNombre()
+                    + "\nEn inventario hay " + producto.getExistencias() + " piezas (contando las que ya llevas en la cesta)");
         }
     }
 
     //Llena la tabla de la cesta con los renglones de la cesta del cliente y actualiza el total
     private void mostrarCesta() {
+        //El modelo es el que guarda los renglones de la tabla
         DefaultTableModel modelo = (DefaultTableModel) tblCesta.getModel();
-        modelo.setRowCount(0);
+        modelo.setRowCount(0); //Se borran los renglones viejos para que no se repitan
 
         Cesta cesta = cliente.getCesta();
         for (int i = 0; i < cesta.getItems().size(); i++) {
             ItemCesta contenedor = cesta.getItems().get(i);
 
+            //Cada renglon es un arreglo con un dato por columna
             modelo.addRow(new Object[]{
                 contenedor.getProducto().getNombre(),
                 contenedor.getCantidad(),
@@ -373,56 +551,38 @@ public class J_Tienda extends javax.swing.JFrame {
         }
 
         lblTotal.setText("Total: $" + String.format("%.2f", cesta.getTotal()));
-    }
-
-    //Muestra la foto, el nombre, el precio y las existencias del producto seleccionado en la tabla.
-    //Se llama solo cada vez que cambia la seleccion (ver el constructor)
-    private void mostrarProductoSeleccionado() {
-        int fila = tblProductos.getSelectedRow();
-
-        //Si no hay ningun renglon seleccionado se quita la foto y se pide que elija uno
-        if (fila == -1) {
-            lblImagen.setIcon(null);
-            lblNombreProducto.setText("Selecciona un producto");
-            lblDetalleProducto.setText("para ver su foto");
-            return;
-        }
-
-        //Los renglones de la tabla estan en el mismo orden que listaProductos
-        Producto producto = PuntoDeVenta.listaProductos.get(fila);
-        lblNombreProducto.setText(producto.getNombre());
-        lblDetalleProducto.setText("$" + String.format("%.2f", producto.getPrecio())
-                + "   |   " + producto.getExistencias() + " en existencia");
-
-        //getResource busca el archivo dentro del proyecto (carpeta src/main/resources/imagenes).
-        //Si no lo encuentra regresa null; en ese caso la foto se queda vacia y el programa no truena
-        java.net.URL ruta = getClass().getResource("/imagenes/" + producto.getImagen());
-        if (ruta == null) {
-            lblImagen.setIcon(null);
-        } else {
-            //ImageIcon carga la imagen y setIcon la pone en el label
-            lblImagen.setIcon(new ImageIcon(ruta));
-        }
+        //El boton del menu dice cuantas piezas lleva, como el numerito del carrito en las tiendas en linea
+        btnCesta.setText("Mi cesta (" + cesta.getTotalPiezas() + ")");
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnAgregar;
+    private javax.swing.JButton btnBebidas;
+    private javax.swing.JButton btnBotanas;
+    private javax.swing.JButton btnBuscar;
     private javax.swing.JButton btnCerrarSesion;
+    private javax.swing.JButton btnCesta;
+    private javax.swing.JButton btnGalletas;
+    private javax.swing.JButton btnInicio;
+    private javax.swing.JButton btnLacteos;
     private javax.swing.JButton btnPagar;
+    private javax.swing.JButton btnPanaderia;
     private javax.swing.JButton btnQuitar;
+    private javax.swing.JButton btnSeguirComprando;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel4;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JScrollPane jScrollPane2;
-    private javax.swing.JLabel lblDetalleProducto;
-    private javax.swing.JLabel lblImagen;
-    private javax.swing.JLabel lblNombreProducto;
+    private javax.swing.JLabel lblLogo;
+    private javax.swing.JLabel lblMensaje;
     private javax.swing.JLabel lblSesion;
+    private javax.swing.JLabel lblTitulo;
     private javax.swing.JLabel lblTotal;
+    private javax.swing.JPanel panelCatalogo;
+    private javax.swing.JPanel panelCesta;
+    private javax.swing.JPanel panelContenido;
+    private javax.swing.JPanel panelMenu;
+    private javax.swing.JPanel panelProductos;
+    private javax.swing.JScrollPane scrollProductos;
     private javax.swing.JTable tblCesta;
-    private javax.swing.JTable tblProductos;
-    private javax.swing.JTextField txtCantidad;
+    private javax.swing.JTextField txtBuscar;
     // End of variables declaration//GEN-END:variables
 }

@@ -23,6 +23,9 @@ import javax.swing.table.DefaultTableModel;
  *   lblSesion       -> muestra el nombre del administrador que entro
  *   txtCodigo       -> codigo del producto nuevo
  *   txtNombre       -> nombre del producto nuevo
+ *   cmbCategoria    -> combo (JComboBox) para elegir la categoria: Bebidas, Botanas, Galletas, Lácteos
+ *                      o Panadería. Las opciones se escribieron en su propiedad model y son las mismas
+ *                      que los botones de categorias del menu de la tienda
  *   txtPrecio       -> precio de una pieza
  *   txtExistencias  -> cuantas piezas hay
  *   btnAgregar      -> valida los datos y agrega el producto al inventario
@@ -83,6 +86,8 @@ public class J_Administrador extends javax.swing.JFrame {
         txtCodigo = new javax.swing.JTextField();
         jLabel4 = new javax.swing.JLabel();
         txtNombre = new javax.swing.JTextField();
+        jLabel9 = new javax.swing.JLabel();
+        cmbCategoria = new javax.swing.JComboBox<>();
         jLabel5 = new javax.swing.JLabel();
         txtPrecio = new javax.swing.JTextField();
         jLabel6 = new javax.swing.JLabel();
@@ -117,6 +122,10 @@ public class J_Administrador extends javax.swing.JFrame {
 
         jLabel4.setText("Nombre");
 
+        jLabel9.setText("Categoría");
+
+        cmbCategoria.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Bebidas", "Botanas", "Galletas", "Lácteos", "Panadería" }));
+
         jLabel5.setText("Precio");
 
         jLabel6.setText("Existencias");
@@ -132,11 +141,11 @@ public class J_Administrador extends javax.swing.JFrame {
 
             },
             new String [] {
-                "Código", "Nombre", "Precio", "Existencias", "Estado"
+                "Código", "Nombre", "Categoría", "Precio", "Existencias", "Estado"
             }
         ) {
             boolean[] canEdit = new boolean [] {
-                false, false, false, false, false
+                false, false, false, false, false, false
             };
 
             public boolean isCellEditable(int rowIndex, int columnIndex) {
@@ -145,11 +154,12 @@ public class J_Administrador extends javax.swing.JFrame {
         });
         jScrollPane1.setViewportView(tblInventario);
         if (tblInventario.getColumnModel().getColumnCount() > 0) {
-            tblInventario.getColumnModel().getColumn(0).setPreferredWidth(55);
-            tblInventario.getColumnModel().getColumn(1).setPreferredWidth(160);
-            tblInventario.getColumnModel().getColumn(2).setPreferredWidth(70);
-            tblInventario.getColumnModel().getColumn(3).setPreferredWidth(80);
-            tblInventario.getColumnModel().getColumn(4).setPreferredWidth(95);
+            tblInventario.getColumnModel().getColumn(0).setPreferredWidth(60);
+            tblInventario.getColumnModel().getColumn(1).setPreferredWidth(155);
+            tblInventario.getColumnModel().getColumn(2).setPreferredWidth(80);
+            tblInventario.getColumnModel().getColumn(3).setPreferredWidth(55);
+            tblInventario.getColumnModel().getColumn(4).setPreferredWidth(90);
+            tblInventario.getColumnModel().getColumn(5).setPreferredWidth(100);
         }
 
         jLabel8.setText("Piezas");
@@ -211,19 +221,21 @@ public class J_Administrador extends javax.swing.JFrame {
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                                     .addComponent(jLabel3)
                                     .addComponent(jLabel4)
+                                    .addComponent(jLabel9)
                                     .addComponent(jLabel5)
                                     .addComponent(jLabel6))
                                 .addGap(12, 12, 12)
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addComponent(txtCodigo, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addComponent(txtNombre, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(cmbCategoria, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addComponent(txtPrecio, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addComponent(txtExistencias, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addComponent(btnAgregar))))
                         .addGap(25, 25, 25)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jLabel7)
-                            .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 460, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 540, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGroup(layout.createSequentialGroup()
                                 .addComponent(jLabel8)
                                 .addGap(10, 10, 10)
@@ -253,6 +265,10 @@ public class J_Administrador extends javax.swing.JFrame {
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(jLabel4)
                             .addComponent(txtNombre, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(12, 12, 12)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel9)
+                            .addComponent(cmbCategoria, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(12, 12, 12)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(jLabel5)
@@ -331,8 +347,11 @@ public class J_Administrador extends javax.swing.JFrame {
             return;
         }
 
+        //getSelectedItem() regresa la opcion elegida en el combo, ej. "Bebidas"
+        String categoria = cmbCategoria.getSelectedItem().toString();
+
         //Los productos nuevos no traen foto, asi que en la tienda se les muestra la imagen de "Sin imagen"
-        PuntoDeVenta.listaProductos.add(new Producto(codigo, nombre, precio, existencias, "sin_imagen.png"));
+        PuntoDeVenta.listaProductos.add(new Producto(codigo, nombre, categoria, precio, existencias, "sin_imagen.png"));
         mostrarInventario(); //Se vuelve a llenar la tabla para que aparezca el producto nuevo
         limpiarCampos();
         JOptionPane.showMessageDialog(this, "Producto agregado al inventario");
@@ -441,6 +460,7 @@ public class J_Administrador extends javax.swing.JFrame {
             modelo.addRow(new Object[]{
                 contenedor.getCodigo(),
                 contenedor.getNombre(),
+                contenedor.getCategoria(),
                 "$" + String.format("%.2f", contenedor.getPrecio()),
                 contenedor.getExistencias(),
                 contenedor.getEstado() //"Disponible", "Por agotarse" o "Agotado"
@@ -473,6 +493,7 @@ public class J_Administrador extends javax.swing.JFrame {
     private void limpiarCampos() {
         txtCodigo.setText("");
         txtNombre.setText("");
+        cmbCategoria.setSelectedIndex(0); //El combo regresa a la primera opcion (Bebidas)
         txtPrecio.setText("");
         txtExistencias.setText("");
         txtCodigo.requestFocus(); //El cursor regresa a la caja del codigo
@@ -483,6 +504,7 @@ public class J_Administrador extends javax.swing.JFrame {
     private javax.swing.JButton btnAgregar;
     private javax.swing.JButton btnEliminar;
     private javax.swing.JButton btnResurtir;
+    private javax.swing.JComboBox<String> cmbCategoria;
     private javax.swing.JMenuItem itemCerrarSesion;
     private javax.swing.JMenuItem itemReporteVentas;
     private javax.swing.JMenuItem itemSalir;
@@ -495,6 +517,7 @@ public class J_Administrador extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
+    private javax.swing.JLabel jLabel9;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JPopupMenu.Separator jSeparator1;
     private javax.swing.JLabel lblSesion;

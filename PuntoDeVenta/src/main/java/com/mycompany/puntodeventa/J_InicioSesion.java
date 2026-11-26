@@ -15,14 +15,19 @@ import javax.swing.JOptionPane;
  * Se diseño con la paleta de NetBeans (archivo J_InicioSesion.form). Por eso el metodo
  * initComponents() y la lista de variables del final los escribe NetBeans solo y no
  * se editan a mano.
+ * Tiene dos paneles con Null Layout (todo se acomoda con setBounds, igual que en VentanaLogin):
+ * a la izquierda el logo de Nodora y a la derecha el formulario.
  *
  * Componentes que se usan en el codigo:
- *   txtUsuario    -> caja donde se escribe el usuario (id)
- *   txtContraseña -> caja de contraseña (JPasswordField), muestra puntitos en lugar de letras
- *   btnIngresar   -> revisa que el usuario y la contraseña existan
- *   btnRegistrar  -> abre la ventana Registro
- *   lblLogo       -> logo de la tienda. Es un JLabel sin texto con la imagen logo.png en su
- *                    propiedad icon (las imagenes estan en src/main/resources/imagenes)
+ *   txtUsuario      -> caja donde se escribe el usuario (id)
+ *   txtContraseña   -> caja de contraseña (JPasswordField), muestra puntitos en lugar de letras
+ *   btnIngresar     -> revisa que el usuario y la contraseña existan
+ *   btnRegistrar    -> abre la ventana Registro
+ * Componentes que solo son del diseño:
+ *   panelLogo       -> panel azul de la izquierda
+ *   lblLogo         -> logo de Nodora. Es un JLabel sin texto con la imagen logo_nodora_grande.png
+ *                      en su propiedad icon (las imagenes estan en src/main/resources/imagenes)
+ *   panelFormulario -> panel gris claro de la derecha con las cajas y los botones
  * Los jLabel son solo los textos fijos de la ventana.
  */
 public class J_InicioSesion extends javax.swing.JFrame {
@@ -46,77 +51,80 @@ public class J_InicioSesion extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        panelLogo = new javax.swing.JPanel();
+        lblLogo = new javax.swing.JLabel();
+        jLabel4 = new javax.swing.JLabel();
+        panelFormulario = new javax.swing.JPanel();
+        jLabel3 = new javax.swing.JLabel();
         jLabel1 = new javax.swing.JLabel();
-        jLabel2 = new javax.swing.JLabel();
         txtUsuario = new javax.swing.JTextField();
+        jLabel2 = new javax.swing.JLabel();
         txtContraseña = new javax.swing.JPasswordField();
         btnIngresar = new javax.swing.JButton();
         btnRegistrar = new javax.swing.JButton();
-        jLabel3 = new javax.swing.JLabel();
-        lblLogo = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Punto de Venta - Iniciar sesión");
         setResizable(false);
 
+        panelLogo.setBackground(new java.awt.Color(27, 42, 65));
+        panelLogo.setLayout(null);
+
+        lblLogo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/logo_nodora_grande.png"))); // NOI18N
+        panelLogo.add(lblLogo);
+        lblLogo.setBounds(30, 110, 240, 150);
+
+        jLabel4.setForeground(new java.awt.Color(176, 190, 210));
+        jLabel4.setText("Tu tienda en línea");
+        jLabel4.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        panelLogo.add(jLabel4);
+        jLabel4.setBounds(30, 272, 240, 22);
+
+        panelFormulario.setBackground(new java.awt.Color(238, 240, 243));
+        panelFormulario.setLayout(null);
+
+        jLabel3.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        jLabel3.setForeground(new java.awt.Color(27, 42, 65));
+        jLabel3.setText("Bienvenido");
+        panelFormulario.add(jLabel3);
+        jLabel3.setBounds(50, 100, 320, 34);
+
         jLabel1.setText("Usuario");
+        panelFormulario.add(jLabel1);
+        jLabel1.setBounds(50, 160, 320, 18);
+
+        panelFormulario.add(txtUsuario);
+        txtUsuario.setBounds(50, 180, 320, 30);
 
         jLabel2.setText("Contraseña");
+        panelFormulario.add(jLabel2);
+        jLabel2.setBounds(50, 222, 320, 18);
+
+        panelFormulario.add(txtContraseña);
+        txtContraseña.setBounds(50, 242, 320, 30);
 
         btnIngresar.setText("Ingresar");
         btnIngresar.addActionListener(this::btnIngresarActionPerformed);
+        panelFormulario.add(btnIngresar);
+        btnIngresar.setBounds(50, 300, 155, 34);
 
         btnRegistrar.setText("Registrar");
         btnRegistrar.addActionListener(this::btnRegistrarActionPerformed);
-
-        jLabel3.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        jLabel3.setText("Punto de Venta");
-
-        lblLogo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/logo.png"))); // NOI18N
+        panelFormulario.add(btnRegistrar);
+        btnRegistrar.setBounds(215, 300, 155, 34);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(40, 40, 40)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
-                    .addComponent(lblLogo)
-                    .addComponent(jLabel3)
-                    .addGroup(layout.createSequentialGroup()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(jLabel1)
-                            .addComponent(jLabel2))
-                        .addGap(18, 18, 18)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(txtUsuario, javax.swing.GroupLayout.PREFERRED_SIZE, 180, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(txtContraseña, javax.swing.GroupLayout.PREFERRED_SIZE, 180, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(btnIngresar)
-                        .addGap(18, 18, 18)
-                        .addComponent(btnRegistrar)))
-                .addGap(40, 40, 40))
+                .addComponent(panelLogo, javax.swing.GroupLayout.PREFERRED_SIZE, 300, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(panelFormulario, javax.swing.GroupLayout.PREFERRED_SIZE, 420, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGap(25, 25, 25)
-                .addComponent(lblLogo)
-                .addGap(10, 10, 10)
-                .addComponent(jLabel3)
-                .addGap(25, 25, 25)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel1)
-                    .addComponent(txtUsuario, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(18, 18, 18)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel2)
-                    .addComponent(txtContraseña, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(30, 30, 30)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btnIngresar)
-                    .addComponent(btnRegistrar))
-                .addGap(25, 25, 25))
+            .addComponent(panelLogo, javax.swing.GroupLayout.PREFERRED_SIZE, 440, javax.swing.GroupLayout.PREFERRED_SIZE)
+            .addComponent(panelFormulario, javax.swing.GroupLayout.PREFERRED_SIZE, 440, javax.swing.GroupLayout.PREFERRED_SIZE)
         );
 
         pack();
@@ -170,7 +178,10 @@ public class J_InicioSesion extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel lblLogo;
+    private javax.swing.JPanel panelFormulario;
+    private javax.swing.JPanel panelLogo;
     private javax.swing.JPasswordField txtContraseña;
     private javax.swing.JTextField txtUsuario;
     // End of variables declaration//GEN-END:variables

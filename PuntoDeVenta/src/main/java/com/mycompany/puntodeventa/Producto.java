@@ -15,6 +15,11 @@ public class Producto {
 
     private String codigo;   //Clave del producto, no se puede repetir, ej. "P01"
     private String nombre;   //Nombre que se muestra, ej. "Refresco 600 ml"
+    /*Categoria del producto: "Bebidas", "Botanas", "Galletas", "Lácteos" o "Panadería".
+     * El administrador la elige en el combo del alta y la tienda la usa en el menu de la izquierda
+     * para mostrar solo los productos de esa categoria.
+     */
+    private String categoria;
     private double precio;   //Precio de una pieza
     private int existencias; //Piezas que hay en el inventario
     private int vendidos;    //Piezas que se han vendido en total; el reporte lo usa para saber cual es el mas vendido
@@ -23,10 +28,11 @@ public class Producto {
      */
     private String imagen;
 
-    //Constructor: se manda a llamar con new Producto("P01", "Refresco 600 ml", 18.50, 24, "refresco.png")
-    public Producto(String codigo, String nombre, double precio, int existencias, String imagen) {
+    //Constructor: se manda a llamar con new Producto("P01", "Refresco 600 ml", "Bebidas", 18.50, 24, "refresco.png")
+    public Producto(String codigo, String nombre, String categoria, double precio, int existencias, String imagen) {
         this.codigo = codigo;
         this.nombre = nombre;
+        this.categoria = categoria;
         this.precio = precio;
         this.existencias = existencias;
         this.vendidos = 0; //Un producto nuevo todavia no tiene ventas
@@ -67,6 +73,11 @@ public class Producto {
     //Regresa el nombre del producto
     public String getNombre() {
         return nombre;
+    }
+
+    //Regresa la categoria del producto, ej. "Bebidas"
+    public String getCategoria() {
+        return categoria;
     }
 
     //Regresa el precio de una pieza
