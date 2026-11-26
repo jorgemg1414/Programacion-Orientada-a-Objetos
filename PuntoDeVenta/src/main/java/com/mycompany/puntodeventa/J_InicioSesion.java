@@ -12,30 +12,23 @@ import javax.swing.*;
  */
 
 /*Ventana de inicio de sesion, es la primera que se abre.
- * Se diseño con la paleta de NetBeans (archivo J_InicioSesion.form). Por eso el metodo
- * initComponents() y la lista de variables del final los escribe NetBeans solo y no
- * se editan a mano.
- * Tiene dos paneles con Null Layout (todo se acomoda con setBounds, igual que en VentanaLogin):
- * a la izquierda el logo de Nodora y a la derecha el formulario.
+ * Hecha con la paleta de NetBeans (J_InicioSesion.form).
  *
- * Componentes que se usan en el codigo:
- *   txtUsuario      -> caja donde se escribe el usuario (id)
- *   txtContraseña   -> caja de contraseña (JPasswordField), muestra puntitos en lugar de letras
- *   btnIngresar     -> revisa que el usuario y la contraseña existan
+ * Componentes:
+ *   txtUsuario      -> usuario (id)
+ *   txtContraseña   -> contraseña (salen puntitos)
+ *   btnIngresar     -> entra al sistema
  *   btnRegistrar    -> abre la ventana Registro
- * Componentes que solo son del diseño:
- *   panelLogo       -> panel azul de la izquierda
- *   lblLogo         -> logo de Nodora. Es un JLabel sin texto con la imagen logo_nodora_grande.png
- *                      en su propiedad icon (las imagenes estan en src/main/resources/imagenes)
- *   panelFormulario -> panel gris claro de la derecha con las cajas y los botones
- * Los jLabel son solo los textos fijos de la ventana.
+ *   panelLogo       -> panel azul con el logo
+ *   lblLogo         -> imagen del logo (logo_nodora_grande.png)
+ *   panelFormulario -> panel gris con las cajas y los botones
  */
 public class J_InicioSesion extends javax.swing.JFrame {
 
     /**
      * Creates new form J_InicioSesion
      */
-    //Constructor: initComponents() crea y acomoda los componentes que se dibujaron en el .form
+    //Constructor
     public J_InicioSesion() {
         initComponents();
         //Al presionar Enter se oprime el boton Ingresar
@@ -131,22 +124,22 @@ public class J_InicioSesion extends javax.swing.JFrame {
         setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
-    //Boton Ingresar: busca en la lista un usuario con ese id y esa contraseña
+    //Boton Ingresar: busca el usuario y abre su menu
     private void btnIngresarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnIngresarActionPerformed
         String id = txtUsuario.getText().trim();
-        //getPassword() regresa la contraseña como arreglo de char, por eso se convierte a String
+        //getPassword() regresa un arreglo de char, se pasa a String
         String contraseña = new String(txtContraseña.getPassword());
 
         if (id.isEmpty() || contraseña.trim().isEmpty()) {
             JOptionPane.showMessageDialog(this, "Error: completa los datos");
         } else {
-            //Aqui se guarda el usuario que coincida. Si no hay ninguno se queda en null.
+            //Usuario que coincida (null si no hay ninguno)
             Usuario encontrado = null;
 
             for (int i = 0; i < PuntoDeVenta.listaUsuarios.size(); i++) {
                 Usuario contenedor = PuntoDeVenta.listaUsuarios.get(i);
 
-                //El id no distingue mayusculas ("Admin" es igual a "admin"), la contraseña si
+                //El id no distingue mayusculas, la contraseña si
                 if (contenedor.getId().equalsIgnoreCase(id)
                         && contenedor.getContraseña().equals(contraseña)) {
                     encontrado = contenedor;
@@ -156,18 +149,16 @@ public class J_InicioSesion extends javax.swing.JFrame {
 
             if (encontrado == null) {
                 JOptionPane.showMessageDialog(this, "Usuario o contraseña incorrectos");
-                txtContraseña.setText(""); //Se borra la contraseña para que la vuelva a escribir
+                txtContraseña.setText(""); //Se borra la contraseña
             } else {
-                //Polimorfismo: abrirMenu() abre una ventana distinta si encontrado es un Administrador
-                //o un Cliente. Esta ventana no necesita saber cual de los dos es.
+                //Polimorfismo: abre la ventana del administrador o la tienda
                 encontrado.abrirMenu();
                 this.dispose(); //Se cierra el inicio de sesion
             }
         }
     }//GEN-LAST:event_btnIngresarActionPerformed
 
-    //Boton Registrar: abre la ventana para registrar un cliente nuevo.
-    //Esta ventana se queda abierta para iniciar sesion al terminar el registro.
+    //Boton Registrar: abre la ventana de registro
     private void btnRegistrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegistrarActionPerformed
         new Registro().setVisible(true);
     }//GEN-LAST:event_btnRegistrarActionPerformed

@@ -11,32 +11,20 @@ import java.util.*;
  * @author jorge
  */
 
-/*Clase principal del Punto de Venta: aqui empieza el programa porque tiene el main.
- * Tambien es la "clase de prueba" que pide la tarea, por eso aqui esta procesarPago().
- *
- * Aqui se guardan las listas con los datos del sistema. Son static para que todas
- * las ventanas usen la misma lista sin tener que pasarsela de una ventana a otra
- * (igual que listaUsuarios en el proyecto InicioSesion).
- * Todo se guarda en memoria, asi que al cerrar el programa se pierde lo que se agrego.
- */
+//Clase principal: tiene el main y las listas con los datos del programa
 public class PuntoDeVenta {
 
-    //Todos los usuarios que pueden iniciar sesion. Como la lista es de tipo Usuario,
-    //guarda Administradores y Clientes juntos (polimorfismo)
+    //Usuarios (administradores y clientes juntos)
     static ArrayList<Usuario> listaUsuarios = new ArrayList<>();
 
-    //Inventario de la tienda: todos los productos dados de alta
+    //Productos de la tienda
     static ArrayList<Producto> listaProductos = new ArrayList<>();
 
-    //Ventas que ya se pagaron. Se llena en la ventana de pago y con ella se arma el reporte de ventas
+    //Ventas ya pagadas
     static ArrayList<Venta> listaVentas = new ArrayList<>();
 
-    //Aqui empieza el programa: pone el tema Nimbus, carga los datos de ejemplo y abre el inicio de sesion
+    //Aqui empieza el programa
     public static void main(String[] args) {
-        /*Este bloque del tema Nimbus lo genera NetBeans en el main de cada JFrame.
-         * Lo pase aqui porque el programa empieza en esta clase: si se queda en el main
-         * de J_InicioSesion nunca se ejecuta y las ventanas no salen con el tema Nimbus.
-         */
         /* Set the Nimbus look and feel */
         //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
         /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
@@ -60,23 +48,18 @@ public class PuntoDeVenta {
         java.awt.EventQueue.invokeLater(() -> new J_InicioSesion().setVisible(true));
     }
 
-    /*Procesa cualquier forma de pago (este es el metodo que pide la tarea).
-     * El parametro es de tipo Pago, pero lo que llega en realidad es un PagoTarjeta,
-     * un PagoPayPal o un PagoEfectivo. Este metodo no sabe cual de los tres es: solo llama
-     * a realizarPago() y Java ejecuta la version del hijo que llego (polimorfismo).
-     * Regresa true si el pago se aprobo.
-     */
+    //Procesa cualquier forma de pago (polimorfismo)
     static boolean procesarPago(Pago pago) {
         return pago.realizarPago();
     }
 
-    //Datos que ya existen al abrir el programa, para poder probarlo sin capturar todo
+    //Datos de ejemplo para probar el programa
     static void cargarDatosDeEjemplo() {
-        //Usuarios: un administrador y un cliente de prueba
+        //Usuarios de prueba
         listaUsuarios.add(new Administrador("admin", "1234", "Administrador"));
         listaUsuarios.add(new Cliente("cliente", "1234", "Cliente de prueba"));
 
-        //Productos: codigo, nombre, categoria, precio, existencias y el archivo de su foto (en src/main/resources/imagenes)
+        //Productos: codigo, nombre, categoria, precio, existencias y foto
         listaProductos.add(new Producto("P01", "Refresco 600 ml", "Bebidas", 18.50, 24, "refresco.png"));
         listaProductos.add(new Producto("P02", "Papas fritas 45 g", "Botanas", 17.00, 30, "papas.png"));
         listaProductos.add(new Producto("P03", "Galletas de chocolate", "Galletas", 15.00, 20, "galletas.png"));

@@ -12,46 +12,40 @@ import javax.swing.table.*;
  * @author jorge
  */
 
-/*Ventana del administrador. Se abre cuando inicia sesion un Administrador.
- * Aqui se dan de alta productos nuevos, se ve el inventario completo y se resurten o eliminan productos.
- * El diseño esta en J_Administrador.form (hecho con la paleta de NetBeans). Con ese archivo NetBeans
- * genera solo initComponents() y la lista de variables del final, por eso no se editan a mano.
+/*Ventana del administrador: alta de productos, inventario, resurtir y eliminar.
+ * Hecha con la paleta de NetBeans (J_Administrador.form).
  *
- * Componentes que se usan en el codigo:
- *   lblSesion       -> muestra el nombre del administrador que entro
- *   txtCodigo       -> codigo del producto nuevo
- *   txtNombre       -> nombre del producto nuevo
- *   cmbCategoria    -> combo (JComboBox) para elegir la categoria: Bebidas, Botanas, Galletas, Lácteos
- *                      o Panadería. Las opciones se escribieron en su propiedad model y son las mismas
- *                      que los botones de categorias del menu de la tienda
- *   txtPrecio       -> precio de una pieza
- *   txtExistencias  -> cuantas piezas hay
- *   btnAgregar      -> valida los datos y agrega el producto al inventario
- *   tblInventario   -> tabla con todos los productos (va dentro de jScrollPane1 para poder bajar)
- *   txtPiezas       -> cuantas piezas se van a agregar al resurtir
- *   btnResurtir     -> suma esas piezas al producto seleccionado en la tabla
- *   btnEliminar     -> quita del inventario el producto seleccionado en la tabla
- *   barraMenu      -> barra de menus de arriba (igual que la de mavenproject1). Tiene:
- *                        menuReportes > itemReporteVentas -> abre el reporte de ventas (J_ReporteVentas)
- *                        menuSesion > itemCerrarSesion    -> regresa al inicio de sesion
- *                        menuSesion > itemSalir           -> cierra el programa
- * Los jLabel son solo los textos fijos de la ventana y jSeparator1 es la rayita que separa
- * Cerrar sesion de Salir en el menu.
+ * Componentes:
+ *   lblSesion         -> nombre del administrador
+ *   txtCodigo         -> codigo del producto nuevo
+ *   txtNombre         -> nombre del producto nuevo
+ *   cmbCategoria      -> combo con las categorias
+ *   txtPrecio         -> precio de una pieza
+ *   txtExistencias    -> cuantas piezas hay
+ *   btnAgregar        -> agrega el producto
+ *   tblInventario     -> tabla con todos los productos
+ *   txtPiezas         -> piezas para resurtir
+ *   btnResurtir       -> suma las piezas al producto seleccionado
+ *   btnEliminar       -> elimina el producto seleccionado
+ *   barraMenu         -> barra de menus de arriba
+ *   itemReporteVentas -> abre el reporte de ventas
+ *   itemCerrarSesion  -> regresa al inicio de sesion
+ *   itemSalir         -> cierra el programa
  */
 public class J_Administrador extends javax.swing.JFrame {
 
     /**
      * Creates new form J_Administrador
      */
-    //Recibe al administrador que inicio sesion para mostrar su nombre
+    //Constructor: recibe al administrador para mostrar su nombre
     public J_Administrador(Administrador admin) {
         initComponents();
         lblSesion.setText("Sesión: " + admin.getNombre());
-        //En la tabla solo se puede seleccionar un renglon a la vez (igual que en la tienda)
+        //Solo se puede seleccionar un renglon a la vez
         tblInventario.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         //Al presionar Enter se oprime el boton Agregar producto
         getRootPane().setDefaultButton(btnAgregar);
-        //Al abrir la ventana se llena la tabla con el inventario
+        //Se llena la tabla al abrir
         mostrarInventario();
     }
 
@@ -272,7 +266,7 @@ public class J_Administrador extends javax.swing.JFrame {
         setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
-    //Boton Agregar producto: valida los datos y da de alta el producto en el inventario
+    //Boton Agregar: valida los datos y agrega el producto
     private void btnAgregarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAgregarActionPerformed
         String codigo = txtCodigo.getText().trim();
         String nombre = txtNombre.getText().trim();
@@ -284,7 +278,7 @@ public class J_Administrador extends javax.swing.JFrame {
             return;
         }
 
-        //El codigo no se puede repetir (no distingue mayusculas: "p01" es igual a "P01")
+        //El codigo no se puede repetir
         for (int i = 0; i < PuntoDeVenta.listaProductos.size(); i++) {
             Producto contenedor = PuntoDeVenta.listaProductos.get(i);
 
@@ -294,8 +288,7 @@ public class J_Administrador extends javax.swing.JFrame {
             }
         }
 
-        //Las cajas de texto siempre dan String, asi que se convierten a numero.
-        //Si escribe letras, parseDouble lanza NumberFormatException y se avisa en lugar de que truene el programa
+        //El precio se convierte a numero; si escribe letras se avisa
         double precio;
         try {
             precio = Double.parseDouble(textoPrecio);
@@ -304,7 +297,7 @@ public class J_Administrador extends javax.swing.JFrame {
             return;
         }
 
-        //Lo mismo con las existencias, pero con parseInt porque son piezas completas
+        //Lo mismo con las existencias (parseInt porque son piezas)
         int existencias;
         try {
             existencias = Integer.parseInt(textoExistencias);
@@ -323,26 +316,26 @@ public class J_Administrador extends javax.swing.JFrame {
             return;
         }
 
-        //getSelectedItem() regresa la opcion elegida en el combo, ej. "Bebidas"
+        //Categoria elegida en el combo
         String categoria = cmbCategoria.getSelectedItem().toString();
 
-        //Los productos nuevos no traen foto, asi que en la tienda se les muestra la imagen de "Sin imagen"
+        //Los productos nuevos usan la imagen sin_imagen.png
         PuntoDeVenta.listaProductos.add(new Producto(codigo, nombre, categoria, precio, existencias, "sin_imagen.png"));
-        mostrarInventario(); //Se vuelve a llenar la tabla para que aparezca el producto nuevo
+        mostrarInventario(); //Se actualiza la tabla
         limpiarCampos();
         JOptionPane.showMessageDialog(this, "Producto agregado al inventario");
     }//GEN-LAST:event_btnAgregarActionPerformed
 
-    //Boton Resurtir: suma piezas al producto seleccionado en la tabla
+    //Boton Resurtir: suma piezas al producto seleccionado
     private void btnResurtirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnResurtirActionPerformed
-        //getSelectedRow() regresa el numero del renglon seleccionado, o -1 si no hay ninguno
+        //Renglon seleccionado (-1 si no hay ninguno)
         int fila = tblInventario.getSelectedRow();
         if (fila == -1) {
             JOptionPane.showMessageDialog(this, "Selecciona en la tabla el producto que quieres resurtir");
             return;
         }
 
-        //Igual que en el alta: si escribe letras, parseInt lanza NumberFormatException y se avisa
+        //Si escribe letras se avisa
         int piezas;
         try {
             piezas = Integer.parseInt(txtPiezas.getText().trim());
@@ -356,17 +349,16 @@ public class J_Administrador extends javax.swing.JFrame {
             return;
         }
 
-        //Los renglones de la tabla estan en el mismo orden que listaProductos,
-        //asi que el renglon seleccionado es la posicion del producto en la lista
+        //La tabla tiene el mismo orden que la lista
         Producto producto = PuntoDeVenta.listaProductos.get(fila);
         producto.agregarExistencias(piezas);
-        mostrarInventario(); //Se vuelve a llenar la tabla para que se vean las existencias nuevas
+        mostrarInventario(); //Se actualiza la tabla
         txtPiezas.setText("");
         JOptionPane.showMessageDialog(this, "Se agregaron " + piezas + " piezas de " + producto.getNombre()
                 + "\nAhora hay " + producto.getExistencias() + " en existencia");
     }//GEN-LAST:event_btnResurtirActionPerformed
 
-    //Boton Eliminar producto: quita del inventario el producto seleccionado en la tabla
+    //Boton Eliminar: quita el producto seleccionado
     private void btnEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEliminarActionPerformed
         int fila = tblInventario.getSelectedRow();
         if (fila == -1) {
@@ -376,46 +368,44 @@ public class J_Administrador extends javax.swing.JFrame {
 
         Producto producto = PuntoDeVenta.listaProductos.get(fila);
 
-        //showConfirmDialog pregunta Si o No y regresa el boton que se oprimio
+        //Pregunta Si o No antes de eliminar
         int respuesta = JOptionPane.showConfirmDialog(this,
                 "¿Seguro que quieres eliminar " + producto.getNombre() + " del inventario?",
                 "Eliminar producto", JOptionPane.YES_NO_OPTION);
 
         if (respuesta == JOptionPane.YES_OPTION) {
-            //remove(fila) quita de la lista el producto que esta en esa posicion.
-            //Las ventas que ya se hicieron no cambian, porque cada Venta guardo su propio total
+            //Se quita de la lista (las ventas ya hechas no cambian)
             PuntoDeVenta.listaProductos.remove(fila);
             mostrarInventario();
         }
     }//GEN-LAST:event_btnEliminarActionPerformed
 
-    //Menu Reportes > Reporte de ventas: abre la ventana con todas las ventas y su resumen
+    //Menu Reportes: abre el reporte de ventas
     private void itemReporteVentasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itemReporteVentasActionPerformed
-        //J_ReporteVentas es modal: esta ventana se queda esperando hasta que se cierre el reporte
         new J_ReporteVentas(this).setVisible(true);
     }//GEN-LAST:event_itemReporteVentasActionPerformed
 
-    //Menu Sesion > Cerrar sesion: abre otra vez el inicio de sesion y cierra esta ventana
+    //Menu Sesion > Cerrar sesion: regresa al inicio de sesion
     private void itemCerrarSesionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itemCerrarSesionActionPerformed
         new J_InicioSesion().setVisible(true);
         this.dispose();
     }//GEN-LAST:event_itemCerrarSesionActionPerformed
 
-    //Menu Sesion > Salir: cierra todo el programa, igual que la opcion Salir de mavenproject1
+    //Menu Sesion > Salir: cierra el programa
     private void itemSalirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itemSalirActionPerformed
         System.exit(0);
     }//GEN-LAST:event_itemSalirActionPerformed
 
-    //Llena la tabla con todos los productos de PuntoDeVenta.listaProductos
+    //Llena la tabla con todos los productos
     private void mostrarInventario() {
-        //El modelo es el que guarda los renglones de la tabla
+        //El modelo guarda los renglones de la tabla
         DefaultTableModel modelo = (DefaultTableModel) tblInventario.getModel();
-        modelo.setRowCount(0); //Se borran los renglones viejos para que no se repitan
+        modelo.setRowCount(0); //Se borran los renglones viejos
 
         for (int i = 0; i < PuntoDeVenta.listaProductos.size(); i++) {
             Producto contenedor = PuntoDeVenta.listaProductos.get(i);
 
-            //Cada renglon es un arreglo con un dato por columna
+            //Un dato por columna
             modelo.addRow(new Object[]{
                 contenedor.getCodigo(),
                 contenedor.getNombre(),
@@ -426,11 +416,11 @@ public class J_Administrador extends javax.swing.JFrame {
         }
     }
 
-    //Deja las cajas vacias para capturar otro producto
+    //Deja las cajas vacias
     private void limpiarCampos() {
         txtCodigo.setText("");
         txtNombre.setText("");
-        cmbCategoria.setSelectedIndex(0); //El combo regresa a la primera opcion (Bebidas)
+        cmbCategoria.setSelectedIndex(0); //Regresa a la primera opcion
         txtPrecio.setText("");
         txtExistencias.setText("");
         txtCodigo.requestFocus(); //El cursor regresa a la caja del codigo

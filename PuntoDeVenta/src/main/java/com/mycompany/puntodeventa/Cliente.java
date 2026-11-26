@@ -9,28 +9,25 @@ package com.mycompany.puntodeventa;
  * @author jorge
  */
 
-//Esta clase hereda de Usuario y ademas tiene su propia cesta de compras.
-//El cliente es el que agrega productos a la cesta y paga.
-//Todos los que se registran en la ventana Registro son clientes.
+//Clase hija de Usuario: el cliente compra y tiene su propia cesta
 public class Cliente extends Usuario {
 
-    private Cesta cesta; //Cesta de compras de este cliente (cada cliente tiene la suya)
+    private Cesta cesta; //Cesta de compras del cliente
 
-    //Constructor: se manda a llamar con new Cliente("cliente", "1234", "Cliente de prueba")
+    //Constructor
     public Cliente(String id, String contraseña, String nombre) {
-        //super manda los datos al constructor de la clase Usuario
+        //Llama al constructor de Usuario
         super(id, contraseña, nombre);
         this.cesta = new Cesta(); //La cesta empieza vacia
     }
 
-    //Se SOBRESCRIBE el metodo abstracto del padre con la version del cliente:
-    //abre la tienda y le pasa este mismo objeto (this) para que trabaje con su cesta
+    //Abre la tienda
     @Override
     public void abrirMenu() {
         new J_Tienda(this).setVisible(true);
     }
 
-    //Regresa la cesta de este cliente; la tienda y la ventana de pago trabajan con ella
+    //Regresa la cesta del cliente
     public Cesta getCesta() {
         return cesta;
     }

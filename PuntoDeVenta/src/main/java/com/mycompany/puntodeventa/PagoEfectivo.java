@@ -9,19 +9,19 @@ package com.mycompany.puntodeventa;
  * @author jorge
  */
 
-//Pago en efectivo. Hereda de Pago y ademas calcula el cambio.
+//Pago en efectivo, hija de Pago
 public class PagoEfectivo extends Pago {
 
-    private double dineroRecibido; //Con cuanto paga el cliente, ej. un billete de 200
+    private double dineroRecibido; //Con cuanto paga el cliente
 
-    //Constructor: se manda a llamar con new PagoEfectivo(150.0, 200)
+    //Constructor
     public PagoEfectivo(double monto, double dineroRecibido) {
-        //super manda el monto al constructor de la clase Pago
+        //Llama al constructor de Pago
         super(monto);
         this.dineroRecibido = dineroRecibido;
     }
 
-    //Version de efectivo de realizarPago(): revisa que alcance el dinero y calcula el cambio
+    //Revisa que alcance el dinero y calcula el cambio
     @Override
     public boolean realizarPago() {
         if (dineroRecibido < monto) {
@@ -37,7 +37,7 @@ public class PagoEfectivo extends Pago {
         return true;
     }
 
-    //Nombre de esta forma de pago; se guarda en la venta y sale en el reporte de ventas
+    //Nombre de la forma de pago
     @Override
     public String getFormaPago() {
         return "Efectivo";

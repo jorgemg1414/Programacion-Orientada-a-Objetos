@@ -14,60 +14,52 @@ import java.awt.event.*;
  * @author jorge
  */
 
-/*Ventana de la tienda Nodora. Se abre cuando inicia sesion un Cliente.
- * Del lado izquierdo esta el menu con el logo, que siempre se ve; del lado derecho se ve la lista
- * de productos o la cesta, segun el boton del menu que se oprima.
- * El diseño esta en J_Tienda.form (hecho con la paleta de NetBeans). Con ese archivo NetBeans
- * genera solo initComponents() y la lista de variables del final, por eso no se editan a mano.
- * Los paneles usan Null Layout: cada componente se acomoda con setBounds(x, y, ancho, alto),
- * igual que en VentanaLogin.
+/*Ventana de la tienda: menu fijo a la izquierda y productos o cesta a la derecha.
+ * Hecha con la paleta de NetBeans (J_Tienda.form). Los paneles usan Null Layout (setBounds).
  *
- * Componentes que se usan en el codigo:
+ * Componentes:
+ *   panelMenu          -> menu azul de la izquierda
+ *   lblLogo            -> logo de Nodora (logo_nodora.png)
  *   lblSesion          -> saludo con el nombre del cliente
  *   btnInicio          -> muestra todos los productos
- *   btnBebidas, btnBotanas, btnGalletas, btnLacteos, btnPanaderia -> muestran solo esa categoria
- *   btnCesta           -> muestra la cesta; su texto dice cuantas piezas lleva el cliente
+ *   btnBebidas, btnBotanas, btnGalletas, btnLacteos, btnPanaderia -> muestran una categoria
+ *   btnCesta           -> muestra la cesta y cuantas piezas lleva
  *   btnCerrarSesion    -> regresa al inicio de sesion
- *   panelCatalogo      -> panel con el buscador y la lista de productos
+ *   panelContenido     -> lado derecho, tiene panelCatalogo y panelCesta
+ *   panelCatalogo      -> buscador y lista de productos
  *   txtBuscar, btnBuscar -> buscador por nombre
- *   lblTitulo          -> dice que se esta viendo: todos, una categoria o lo que se busco
- *   lblMensaje         -> avisa lo ultimo que se agrego a la cesta
- *   scrollProductos    -> JScrollPane para bajar en la lista; adentro tiene panelProductos
- *   panelProductos     -> aqui van los renglones de los productos. Se hacen con codigo en
- *                         crearRenglon() porque cambian segun los productos que haya
- *   panelCesta         -> panel con la cesta. Esta en el mismo lugar que panelCatalogo y con
- *                         setVisible se escoge cual de los dos se ve
- *   tblCesta           -> tabla con lo que lleva en la cesta (dentro de jScrollPane1)
- *   btnQuitar          -> quita de la cesta el renglon seleccionado
- *   btnSeguirComprando -> regresa a la lista de productos
- *   lblTotal           -> total a pagar de la cesta
- *   btnPagar           -> abre la ventana de pago (J_Pago)
- * Componentes que solo son del diseño: panelMenu (menu azul de la izquierda), lblLogo (imagen
- * logo_nodora.png en su propiedad icon), panelContenido (lado derecho, ahi estan los dos paneles)
- * y los jLabel con los textos fijos.
- * Todas las imagenes estan en la carpeta src/main/resources/imagenes del proyecto.
+ *   lblTitulo          -> lo que se esta viendo
+ *   lblMensaje         -> aviso de lo ultimo que se agrego
+ *   scrollProductos    -> barra para bajar en la lista
+ *   panelProductos     -> renglones de los productos (se hacen con codigo)
+ *   panelCesta         -> la cesta (se cambia por panelCatalogo con setVisible)
+ *   tblCesta           -> tabla con lo que lleva
+ *   btnQuitar          -> quita el renglon seleccionado
+ *   btnSeguirComprando -> regresa a los productos
+ *   lblTotal           -> total a pagar
+ *   btnPagar           -> abre la ventana de pago
  */
 public class J_Tienda extends javax.swing.JFrame {
 
-    private Cliente cliente; //El cliente que inicio sesion; de aqui se saca su cesta
+    private Cliente cliente; //Cliente que inicio sesion
 
-    //Filtros de la lista de productos. Cuando estan vacios ("") se muestran todos
-    private String categoriaElegida = ""; //Categoria elegida en el menu, ej. "Bebidas"
+    //Filtros de la lista ("" = todos)
+    private String categoriaElegida = ""; //Categoria elegida en el menu
     private String busqueda = "";         //Lo que se escribio en el buscador
 
     /**
      * Creates new form J_Tienda
      */
-    //Recibe al cliente que inicio sesion para trabajar con su cesta
+    //Constructor: recibe al cliente que inicio sesion
     public J_Tienda(Cliente cliente) {
         initComponents();
         this.cliente = cliente;
         lblSesion.setText("Hola, " + cliente.getNombre());
-        //En la tabla de la cesta solo se puede seleccionar un renglon a la vez
+        //Solo se puede seleccionar un renglon a la vez
         tblCesta.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-        //Con la rueda del mouse baja de 16 en 16 pixeles (si no, baja de 1 en 1 y es muy lento)
+        //La rueda del mouse baja de 16 en 16 pixeles
         scrollProductos.getVerticalScrollBar().setUnitIncrement(16);
-        mostrarCesta(); //Pone el total y el numero de piezas en el boton Mi cesta
+        mostrarCesta(); //Total y piezas de la cesta
         verCatalogo();  //Al abrir se ven todos los productos
     }
 
@@ -291,7 +283,7 @@ public class J_Tienda extends javax.swing.JFrame {
         elegirCategoria("");
     }//GEN-LAST:event_btnInicioActionPerformed
 
-    //Menu Bebidas: muestra solo las bebidas. Los otros botones de categoria hacen lo mismo con la suya
+    //Menu Bebidas: muestra solo las bebidas
     private void btnBebidasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBebidasActionPerformed
         elegirCategoria("Bebidas");
     }//GEN-LAST:event_btnBebidasActionPerformed
@@ -316,29 +308,28 @@ public class J_Tienda extends javax.swing.JFrame {
         elegirCategoria("Panadería");
     }//GEN-LAST:event_btnPanaderiaActionPerformed
 
-    //Menu Mi cesta: esconde la lista de productos y muestra la cesta
+    //Menu Mi cesta: muestra la cesta
     private void btnCestaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCestaActionPerformed
         panelCatalogo.setVisible(false);
         panelCesta.setVisible(true);
     }//GEN-LAST:event_btnCestaActionPerformed
 
-    //Menu Cerrar sesion: vacia la cesta, abre otra vez el inicio de sesion y cierra esta ventana
+    //Menu Cerrar sesion: vacia la cesta y regresa al inicio de sesion
     private void btnCerrarSesionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCerrarSesionActionPerformed
-        //Lo que no se pago se quita de la cesta. Si se quedara guardado, otro cliente podria
-        //comprar esas piezas mientras tanto y al regresar esta cesta tendria mas de las que hay
+        //Lo que no se pago se quita de la cesta
         cliente.getCesta().vaciar();
         new J_InicioSesion().setVisible(true);
         this.dispose();
     }//GEN-LAST:event_btnCerrarSesionActionPerformed
 
-    //Boton Buscar: muestra los productos que tienen en su nombre el texto escrito
+    //Boton Buscar: busca por nombre
     private void btnBuscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscarActionPerformed
         busqueda = txtBuscar.getText().trim();
-        categoriaElegida = ""; //Se busca en todos los productos, sin importar la categoria
+        categoriaElegida = ""; //Se busca en todas las categorias
         verCatalogo();
     }//GEN-LAST:event_btnBuscarActionPerformed
 
-    //Boton Quitar producto: quita de la cesta el renglon seleccionado
+    //Boton Quitar: quita el renglon seleccionado
     private void btnQuitarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnQuitarActionPerformed
         int fila = tblCesta.getSelectedRow();
         if (fila == -1) {
@@ -346,35 +337,35 @@ public class J_Tienda extends javax.swing.JFrame {
             return;
         }
 
-        //Los renglones de la tabla estan en el mismo orden que los de la cesta
+        //La tabla tiene el mismo orden que la cesta
         cliente.getCesta().quitarProducto(fila);
         mostrarCesta();
     }//GEN-LAST:event_btnQuitarActionPerformed
 
-    //Boton Seguir comprando: regresa a la lista con todos los productos
+    //Boton Seguir comprando: regresa a los productos
     private void btnSeguirComprandoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSeguirComprandoActionPerformed
         elegirCategoria("");
     }//GEN-LAST:event_btnSeguirComprandoActionPerformed
 
-    //Boton Pagar: revisa que la cesta tenga algo y abre la ventana de pago
+    //Boton Pagar: abre la ventana de pago si la cesta tiene algo
     private void btnPagarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPagarActionPerformed
         if (cliente.getCesta().estaVacia()) {
             JOptionPane.showMessageDialog(this, "Tu cesta está vacía, agrega productos antes de pagar");
             return;
         }
 
-        //J_Pago es modal: el programa se queda esperando en esta linea hasta que se cierre
+        //J_Pago es modal: aqui se espera hasta que se cierre
         new J_Pago(this, cliente).setVisible(true);
 
-        //Ya se pago o se cancelo. Se vuelve a llenar la cesta: si se pago, queda vacia
+        //Se actualiza la cesta (si se pago queda vacia)
         mostrarCesta();
-        //Si se pago, bajaron las existencias, asi que se regresa a la lista para verlas al dia
+        //Si se pago, se regresa a los productos
         if (cliente.getCesta().estaVacia()) {
             elegirCategoria("");
         }
     }//GEN-LAST:event_btnPagarActionPerformed
 
-    //Cambia la categoria de la lista. Al elegir una categoria se borra lo que se habia buscado
+    //Muestra los productos de una categoria
     private void elegirCategoria(String categoria) {
         categoriaElegida = categoria;
         busqueda = "";
@@ -382,7 +373,7 @@ public class J_Tienda extends javax.swing.JFrame {
         verCatalogo();
     }
 
-    //Muestra la lista de productos (y esconde la cesta) con los productos que pasan los filtros
+    //Muestra la lista de productos y esconde la cesta
     private void verCatalogo() {
         panelCesta.setVisible(false);
         panelCatalogo.setVisible(true);
@@ -400,54 +391,50 @@ public class J_Tienda extends javax.swing.JFrame {
         mostrarProductos();
     }
 
-    //Pone en panelProductos un renglon por cada producto que pase los filtros, uno debajo de otro
+    //Pone un renglon por cada producto que pase los filtros
     private void mostrarProductos() {
-        //Se quitan los renglones viejos para que no se repitan (como setRowCount(0) en las tablas)
+        //Se quitan los renglones viejos
         panelProductos.removeAll();
         int contador = 0; //Cuantos productos se han puesto
 
         for (int i = 0; i < PuntoDeVenta.listaProductos.size(); i++) {
             Producto contenedor = PuntoDeVenta.listaProductos.get(i);
 
-            //Si no se eligio categoria entran todos; si se eligio, solo los de esa categoria
+            //Sin categoria elegida entran todos
             boolean coincideCategoria = categoriaElegida.isEmpty() || contenedor.getCategoria().equals(categoriaElegida);
-            //contains revisa si el nombre tiene el texto buscado. Todo se pasa a minusculas para que
-            //"pan" encuentre "Pan de caja". Si no se busco nada, busqueda es "" y entran todos
+            //El nombre tiene el texto buscado (todo en minusculas)
             boolean coincideBusqueda = contenedor.getNombre().toLowerCase().contains(busqueda.toLowerCase());
 
             if (coincideCategoria && coincideBusqueda) {
                 JPanel renglon = crearRenglon(contenedor);
                 panelProductos.add(renglon);
-                //Cada renglon mide 120 de alto y se deja 10 de espacio, por eso cada uno va 130 mas abajo
+                //Cada renglon va 130 pixeles mas abajo
                 renglon.setBounds(0, contador * 130, 770, 120);
                 contador++;
             }
         }
 
-        //Si ningun producto paso los filtros se avisa en lugar de dejar la lista vacia
+        //Si no hay productos se avisa
         if (contador == 0) {
             JLabel lblVacio = new JLabel("No hay productos que coincidan con la búsqueda");
             panelProductos.add(lblVacio);
             lblVacio.setBounds(10, 10, 500, 30);
         }
 
-        //Como panelProductos no tiene layout, se le dice cuanto mide para que el JScrollPane sepa hasta donde bajar
+        //Tamaño del panel para que el scroll sepa hasta donde bajar
         panelProductos.setPreferredSize(new Dimension(770, contador * 130));
-        //revalidate() y repaint() le avisan a Java que el panel cambio para que lo vuelva a acomodar y dibujar
+        //Se vuelve a dibujar el panel
         panelProductos.revalidate();
         panelProductos.repaint();
     }
 
-    /*Arma el renglon de un producto con codigo, igual que en VentanaHola y VentanaLogin:
-     * un JPanel sin layout (setLayout(null)) donde cada componente se acomoda con setBounds.
-     * El renglon mide 770 de ancho por 120 de alto.
-     */
+    //Arma el renglon de un producto: un JPanel sin layout con setBounds
     private JPanel crearRenglon(Producto producto) {
         JPanel renglon = new JPanel();
         renglon.setLayout(null);
         renglon.setBackground(Color.WHITE);
 
-        //Foto del producto. getResource busca el archivo en la carpeta src/main/resources/imagenes
+        //Foto del producto (esta en src/main/resources/imagenes)
         JLabel lblFoto = new JLabel(new ImageIcon(getClass().getResource("/imagenes/" + producto.getImagen())));
         lblFoto.setBounds(10, 10, 100, 100);
 
@@ -471,8 +458,7 @@ public class J_Tienda extends javax.swing.JFrame {
 
         JButton btnAgregar = new JButton("Agregar");
         btnAgregar.setBounds(630, 44, 120, 32);
-        //Igual que las casillas del Tres en linea: a cada boton se le pone su accion con new ActionListener().
-        //Cada boton se acuerda de SU producto y de SU caja de cantidad
+        //Accion del boton Agregar de este producto
         btnAgregar.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -490,9 +476,7 @@ public class J_Tienda extends javax.swing.JFrame {
         return renglon;
     }
 
-    /*Agrega a la cesta las piezas que se escribieron en el renglon. Es lo mismo que hacia antes
-     * el boton Agregar a la cesta, pero ahora cada renglon manda su producto y su caja de cantidad
-     */
+    //Agrega a la cesta las piezas escritas en el renglon
     private void agregarALaCesta(Producto producto, JTextField txtCantidad) {
         int cantidad;
         try {
@@ -509,7 +493,7 @@ public class J_Tienda extends javax.swing.JFrame {
 
         //agregarProducto regresa false si no alcanzan las existencias
         if (cliente.getCesta().agregarProducto(producto, cantidad)) {
-            mostrarCesta(); //Se actualizan la tabla, el total y el numero del boton Mi cesta
+            mostrarCesta(); //Se actualiza la cesta
             txtCantidad.setText("1"); //Se regresa a 1 para la siguiente vez
             lblMensaje.setText("Agregaste " + cantidad + " de " + producto.getNombre() + " a tu cesta");
         } else {
@@ -518,17 +502,17 @@ public class J_Tienda extends javax.swing.JFrame {
         }
     }
 
-    //Llena la tabla de la cesta con los renglones de la cesta del cliente y actualiza el total
+    //Llena la tabla de la cesta y el total
     private void mostrarCesta() {
-        //El modelo es el que guarda los renglones de la tabla
+        //El modelo guarda los renglones de la tabla
         DefaultTableModel modelo = (DefaultTableModel) tblCesta.getModel();
-        modelo.setRowCount(0); //Se borran los renglones viejos para que no se repitan
+        modelo.setRowCount(0); //Se borran los renglones viejos
 
         Cesta cesta = cliente.getCesta();
         for (int i = 0; i < cesta.getItems().size(); i++) {
             ItemCesta contenedor = cesta.getItems().get(i);
 
-            //Cada renglon es un arreglo con un dato por columna
+            //Un dato por columna
             modelo.addRow(new Object[]{
                 contenedor.getProducto().getNombre(),
                 contenedor.getCantidad(),
@@ -538,7 +522,7 @@ public class J_Tienda extends javax.swing.JFrame {
         }
 
         lblTotal.setText("Total: $" + String.format("%.2f", cesta.getTotal()));
-        //El boton del menu dice cuantas piezas lleva, como el numerito del carrito en las tiendas en linea
+        //El boton dice cuantas piezas lleva
         btnCesta.setText("Mi cesta (" + cesta.getTotalPiezas() + ")");
     }
 

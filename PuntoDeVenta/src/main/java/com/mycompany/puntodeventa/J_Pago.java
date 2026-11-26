@@ -11,36 +11,26 @@ import javax.swing.*;
  * @author jorge
  */
 
-/*Ventana para pagar la cesta. Se abre con el boton Pagar de la tienda.
- * Es un JDialog modal: mientras esta abierta no se puede usar la tienda, asi nadie
- * cambia la cesta a la mitad del pago.
- * El cliente elige Tarjeta, PayPal o Efectivo, se arma el objeto de ese tipo de pago
- * y se manda a PuntoDeVenta.procesarPago() (polimorfismo).
- * Si el pago se aprueba, la venta se guarda en PuntoDeVenta.listaVentas para el reporte de ventas.
- * El diseño esta en J_Pago.form (hecho con la paleta de NetBeans). Con ese archivo NetBeans
- * genera solo initComponents() y la lista de variables del final, por eso no se editan a mano.
+/*Ventana para pagar la cesta (JDialog modal).
+ * Hecha con la paleta de NetBeans (J_Pago.form).
  *
- * Componentes que se usan en el codigo:
+ * Componentes:
  *   lblTotal         -> total a pagar
- *   rbTarjeta, rbPayPal, rbEfectivo -> botones para elegir la forma de pago. Estan en
- *                       buttonGroup1, por eso solo se puede elegir uno. Al pagar solo se leen
- *                       las cajas de la forma elegida
+ *   rbTarjeta, rbPayPal, rbEfectivo -> forma de pago (en buttonGroup1 solo se elige una)
  *   txtNumeroTarjeta, txtTitular, txtCvv -> datos de la tarjeta
- *   txtCorreo        -> correo de la cuenta de PayPal
+ *   txtCorreo        -> correo de PayPal
  *   txtEfectivo      -> con cuanto paga en efectivo
  *   btnPagar         -> hace el pago
  *   btnCancelar      -> cierra sin pagar
- * Los jLabel son solo los textos fijos de la ventana.
  */
 public class J_Pago extends javax.swing.JDialog {
 
-    private Cliente cliente; //El cliente que esta pagando; de aqui se saca su cesta
+    private Cliente cliente; //Cliente que esta pagando
 
     /**
      * Creates new form J_Pago
      */
-    //parent es la ventana de la tienda. El true de super(parent, true) hace que esta ventana
-    //sea modal: la tienda se queda esperando hasta que se cierre
+    //Constructor: el true de super(parent, true) la hace modal
     public J_Pago(java.awt.Frame parent, Cliente cliente) {
         super(parent, true);
         initComponents();
@@ -199,12 +189,11 @@ public class J_Pago extends javax.swing.JDialog {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    //Boton Pagar: arma el pago de la forma elegida y lo manda a procesarPago()
+    //Boton Pagar: crea el pago de la forma elegida y lo procesa
     private void btnPagarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPagarActionPerformed
         double total = cliente.getCesta().getTotal();
 
-        //La variable es de tipo Pago (la clase padre), pero segun el boton elegido
-        //se guarda en ella un PagoTarjeta, un PagoPayPal o un PagoEfectivo
+        //Variable del tipo padre: guarda cualquiera de las tres formas de pago
         Pago pago;
 
         if (rbTarjeta.isSelected()) {
@@ -212,7 +201,7 @@ public class J_Pago extends javax.swing.JDialog {
         } else if (rbPayPal.isSelected()) {
             pago = new PagoPayPal(total, txtCorreo.getText());
         } else {
-            //En efectivo primero hay que convertir el texto a numero
+            //El efectivo se convierte a numero
             double recibido;
             try {
                 recibido = Double.parseDouble(txtEfectivo.getText().trim());
@@ -223,30 +212,28 @@ public class J_Pago extends javax.swing.JDialog {
             pago = new PagoEfectivo(total, recibido);
         }
 
-        //Polimorfismo: procesarPago no sabe que tipo de pago le llega, solo llama a realizarPago()
+        //Polimorfismo: procesarPago() sirve para cualquier forma de pago
         if (PuntoDeVenta.procesarPago(pago)) {
-            //Se guarda la venta para el reporte del administrador. Va antes de confirmarCompra(),
-            //porque la venta cuenta las piezas de la cesta y confirmarCompra() la vacia
+            //La venta y el ticket van antes de confirmarCompra(), que vacia la cesta
             Venta venta = new Venta(cliente, pago);
             PuntoDeVenta.listaVentas.add(venta);
 
-            //El ticket tambien se arma antes de confirmar la compra, porque necesita lo que hay en la cesta
             String ticket = armarTicket(venta, pago);
             cliente.getCesta().confirmarCompra(); //Descuenta las existencias y vacia la cesta
             JOptionPane.showMessageDialog(this, ticket, "Compra realizada", JOptionPane.INFORMATION_MESSAGE);
             this.dispose();
         } else {
-            //Si se rechazo, getMensaje() trae el motivo, ej. "El CVV debe tener 3 dígitos"
+            //Si se rechazo se muestra el motivo
             JOptionPane.showMessageDialog(this, pago.getMensaje(), "Pago rechazado", JOptionPane.ERROR_MESSAGE);
         }
     }//GEN-LAST:event_btnPagarActionPerformed
 
-    //Boton Cancelar: cierra sin pagar, la cesta se queda igual
+    //Boton Cancelar: cierra sin pagar
     private void btnCancelarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelarActionPerformed
         this.dispose();
     }//GEN-LAST:event_btnCancelarActionPerformed
 
-    //Arma el texto del ticket: folio y fecha de la venta, lo que se compro y al final el comprobante del pago
+    //Arma el texto del ticket
     private String armarTicket(Venta venta, Pago pago) {
         String ticket = "TICKET DE COMPRA"
                 + "\nFolio: " + venta.getFolio() + "     Fecha: " + venta.getFecha()
@@ -258,7 +245,7 @@ public class J_Pago extends javax.swing.JDialog {
                     + "   $" + String.format("%.2f", contenedor.getSubtotal()) + "\n";
         }
 
-        //El comprobante lo armo realizarPago() y es distinto para cada forma de pago
+        //Al final va el comprobante del pago
         return ticket + "\n" + pago.getMensaje();
     }
 

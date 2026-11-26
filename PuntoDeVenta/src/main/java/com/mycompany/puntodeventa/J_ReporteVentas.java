@@ -11,25 +11,20 @@ import javax.swing.table.*;
  * @author jorge
  */
 
-/*Ventana del reporte de ventas. La abre el administrador.
- * Muestra en una tabla todas las ventas de PuntoDeVenta.listaVentas y abajo el total vendido.
- * Es un JDialog modal (igual que J_Pago): mientras esta abierto no se usa la ventana del administrador.
- * El diseño esta en J_ReporteVentas.form (hecho con la paleta de NetBeans). Con ese archivo NetBeans
- * genera solo initComponents() y la lista de variables del final, por eso no se editan a mano.
+/*Ventana del reporte de ventas (JDialog modal), la abre el administrador.
+ * Hecha con la paleta de NetBeans (J_ReporteVentas.form).
  *
- * Componentes que se usan en el codigo:
- *   tblVentas       -> tabla con todas las ventas (dentro de jScrollPane1)
+ * Componentes:
+ *   tblVentas       -> tabla con todas las ventas
  *   lblTotalVendido -> suma de todas las ventas
  *   btnCerrar       -> cierra el reporte
- * Los jLabel son solo los textos fijos de la ventana.
  */
 public class J_ReporteVentas extends javax.swing.JDialog {
 
     /**
      * Creates new form J_ReporteVentas
      */
-    //parent es la ventana del administrador. El true de super(parent, true) hace que esta ventana
-    //sea modal: la ventana del administrador se queda esperando hasta que se cierre el reporte
+    //Constructor: el true de super(parent, true) la hace modal
     public J_ReporteVentas(java.awt.Frame parent) {
         super(parent, true);
         initComponents();
@@ -125,22 +120,22 @@ public class J_ReporteVentas extends javax.swing.JDialog {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    //Boton Cerrar: cierra el reporte y regresa a la ventana del administrador
+    //Boton Cerrar: cierra el reporte
     private void btnCerrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCerrarActionPerformed
         this.dispose();
     }//GEN-LAST:event_btnCerrarActionPerformed
 
-    //Llena la tabla con todas las ventas de PuntoDeVenta.listaVentas y suma el total vendido
+    //Llena la tabla con las ventas y suma el total
     private void mostrarVentas() {
-        //El modelo es el que guarda los renglones de la tabla
+        //El modelo guarda los renglones de la tabla
         DefaultTableModel modelo = (DefaultTableModel) tblVentas.getModel();
-        modelo.setRowCount(0); //Se borran los renglones viejos para que no se repitan
-        double totalVendido = 0; //La suma empieza en 0 y en cada vuelta del for se le suma una venta
+        modelo.setRowCount(0); //Se borran los renglones viejos
+        double totalVendido = 0; //Aqui se va sumando cada venta
 
         for (int i = 0; i < PuntoDeVenta.listaVentas.size(); i++) {
             Venta contenedor = PuntoDeVenta.listaVentas.get(i);
 
-            //Cada renglon es un arreglo con un dato por columna
+            //Un dato por columna
             modelo.addRow(new Object[]{
                 contenedor.getFolio(),
                 contenedor.getFecha(),

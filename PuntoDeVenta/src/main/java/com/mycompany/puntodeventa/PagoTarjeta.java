@@ -9,28 +9,26 @@ package com.mycompany.puntodeventa;
  * @author jorge
  */
 
-//Pago con tarjeta de credito o debito.
-//Hereda de Pago, o sea que ya trae el monto, el mensaje y los getters.
+//Pago con tarjeta, hija de Pago
 public class PagoTarjeta extends Pago {
 
     private String numeroTarjeta; //Los 16 numeros de la tarjeta
     private String titular;       //Nombre que viene en la tarjeta
     private String cvv;           //Los 3 numeros de atras de la tarjeta
 
-    //Constructor: se manda a llamar con new PagoTarjeta(150.0, "1234567812345678", "Ana Lopez", "123")
+    //Constructor
     public PagoTarjeta(double monto, String numeroTarjeta, String titular, String cvv) {
-        //super manda el monto al constructor de la clase Pago
+        //Llama al constructor de Pago
         super(monto);
-        //trim() quita los espacios que se hayan escrito antes o despues
+        //trim() quita los espacios de las orillas
         this.numeroTarjeta = numeroTarjeta.trim();
         this.titular = titular.trim();
         this.cvv = cvv.trim();
     }
 
-    //Version de tarjeta de realizarPago(): revisa los datos y arma el comprobante
+    //Revisa los datos de la tarjeta
     @Override
     public boolean realizarPago() {
-        //length() dice cuantos caracteres tiene el texto
         if (numeroTarjeta.length() != 16) {
             mensaje = "El número de tarjeta debe tener 16 dígitos";
             return false;
@@ -46,8 +44,7 @@ public class PagoTarjeta extends Pago {
             return false;
         }
 
-        //En el comprobante solo se ven los ultimos 4 numeros, como en un ticket de verdad.
-        //substring(12) toma desde la posicion 12 hasta el final (las posiciones van de 0 a 15)
+        //En el comprobante solo se ven los ultimos 4 numeros
         mensaje = "Pago con tarjeta aprobado"
                 + "\nTarjeta: **** **** **** " + numeroTarjeta.substring(12)
                 + "\nTitular: " + titular
@@ -55,7 +52,7 @@ public class PagoTarjeta extends Pago {
         return true;
     }
 
-    //Nombre de esta forma de pago; se guarda en la venta y sale en el reporte de ventas
+    //Nombre de la forma de pago
     @Override
     public String getFormaPago() {
         return "Tarjeta";

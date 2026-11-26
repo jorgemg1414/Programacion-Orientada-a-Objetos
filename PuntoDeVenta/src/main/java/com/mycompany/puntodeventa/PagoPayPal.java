@@ -9,23 +9,22 @@ package com.mycompany.puntodeventa;
  * @author jorge
  */
 
-//Pago con una cuenta de PayPal.
-//Hereda de Pago, o sea que ya trae el monto, el mensaje y los getters.
+//Pago con PayPal, hija de Pago
 public class PagoPayPal extends Pago {
 
     private String correo; //Correo de la cuenta de PayPal
 
-    //Constructor: se manda a llamar con new PagoPayPal(150.0, "ana@correo.com")
+    //Constructor
     public PagoPayPal(double monto, String correo) {
-        //super manda el monto al constructor de la clase Pago
+        //Llama al constructor de Pago
         super(monto);
         this.correo = correo.trim();
     }
 
-    //Version de PayPal de realizarPago(): revisa el correo y arma el comprobante
+    //Revisa el correo
     @Override
     public boolean realizarPago() {
-        //Revision sencilla: un correo necesita una @ y un punto, ej. nombre@correo.com
+        //El correo debe tener @ y punto
         if (!correo.contains("@") || !correo.contains(".")) {
             mensaje = "Escribe un correo válido, por ejemplo nombre@correo.com";
             return false;
@@ -37,7 +36,7 @@ public class PagoPayPal extends Pago {
         return true;
     }
 
-    //Nombre de esta forma de pago; se guarda en la venta y sale en el reporte de ventas
+    //Nombre de la forma de pago
     @Override
     public String getFormaPago() {
         return "PayPal";

@@ -9,36 +9,33 @@ package com.mycompany.puntodeventa;
  * @author jorge
  */
 
-//Un renglon de la cesta: que producto lleva el cliente y cuantas piezas.
-//Ej. "Refresco 600 ml" x 3 piezas -> subtotal $55.50
+//Un renglon de la cesta: un producto y cuantas piezas lleva
 public class ItemCesta {
 
     private Producto producto; //Producto que se va a comprar
-    private int cantidad;      //Cuantas piezas de ese producto lleva
+    private int cantidad;      //Cuantas piezas lleva
 
-    //Constructor: se manda a llamar con new ItemCesta(producto, 3)
+    //Constructor
     public ItemCesta(Producto producto, int cantidad) {
         this.producto = producto;
         this.cantidad = cantidad;
     }
 
-    //Lo que cuesta este renglon: precio de una pieza por la cantidad
+    //Precio por cantidad
     public double getSubtotal() {
         return producto.getPrecio() * cantidad;
     }
 
-    //Suma mas piezas cuando el cliente vuelve a agregar el mismo producto
+    //Suma piezas si se vuelve a agregar el mismo producto
     public void sumarCantidad(int cantidad) {
         this.cantidad = this.cantidad + cantidad;
     }
 
-    /*Getters: regresan el valor de los atributos (son private, por eso se necesitan)*/
-    //Regresa el producto de este renglon
+    //Getters
     public Producto getProducto() {
         return producto;
     }
 
-    //Regresa cuantas piezas lleva de ese producto
     public int getCantidad() {
         return cantidad;
     }

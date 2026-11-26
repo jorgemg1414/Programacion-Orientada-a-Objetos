@@ -11,23 +11,18 @@ import java.util.*;
  * @author jorge
  */
 
-//Cesta de compras de un cliente. Guarda lo que va a comprar como renglones (ItemCesta).
-//Agregar a la cesta NO descuenta del inventario; eso pasa hasta que el pago se aprueba.
+//Cesta de compras del cliente
 public class Cesta {
 
     private ArrayList<ItemCesta> items = new ArrayList<>(); //Renglones de la cesta
 
-    /*Agrega piezas de un producto a la cesta.
-     * Si el producto ya estaba en la cesta solo le suma la cantidad (no repite el renglon).
-     * Regresa false si la cantidad es 0 o negativa, o si no hay suficientes existencias
-     * contando lo que ya estaba en la cesta.
-     */
+    //Agrega un producto a la cesta (regresa false si no se puede)
     public boolean agregarProducto(Producto producto, int cantidad) {
         if (cantidad <= 0) {
             return false;
         }
 
-        //Primero se busca si el producto ya esta en la cesta
+        //Se busca si ya estaba en la cesta
         for (int i = 0; i < items.size(); i++) {
             ItemCesta contenedor = items.get(i);
 
@@ -40,7 +35,7 @@ public class Cesta {
             }
         }
 
-        //Si llego aqui es porque el producto no estaba en la cesta: se agrega un renglon nuevo
+        //Si no estaba, se agrega un renglon nuevo
         if (cantidad > producto.getExistencias()) {
             return false;
         }
@@ -48,12 +43,12 @@ public class Cesta {
         return true;
     }
 
-    //Quita un renglon completo. posicion empieza en 0, igual que los renglones de una tabla
+    //Quita un renglon de la cesta
     public void quitarProducto(int posicion) {
         items.remove(posicion);
     }
 
-    //Suma los subtotales de todos los renglones
+    //Total de la cesta
     public double getTotal() {
         double total = 0;
         for (int i = 0; i < items.size(); i++) {
@@ -62,8 +57,7 @@ public class Cesta {
         return total;
     }
 
-    //Suma las piezas de todos los renglones, ej. 2 refrescos y 1 leche = 3 piezas.
-    //La venta lo usa para guardar cuantas piezas se llevo el cliente
+    //Total de piezas en la cesta
     public int getTotalPiezas() {
         int piezas = 0;
         for (int i = 0; i < items.size(); i++) {
@@ -72,17 +66,17 @@ public class Cesta {
         return piezas;
     }
 
-    //true si la cesta no tiene nada (sirve para no dejar pagar una cesta vacia)
+    //true si la cesta esta vacia
     public boolean estaVacia() {
         return items.isEmpty();
     }
 
-    //Quita todo lo que hay en la cesta sin comprar nada
+    //Vacia la cesta sin comprar
     public void vaciar() {
         items.clear();
     }
 
-    //Se usa cuando el pago se aprueba: resta del inventario lo que se compro y deja la cesta vacia
+    //Al pagar: descuenta del inventario y vacia la cesta
     public void confirmarCompra() {
         for (int i = 0; i < items.size(); i++) {
             ItemCesta contenedor = items.get(i);
@@ -91,7 +85,7 @@ public class Cesta {
         vaciar();
     }
 
-    //Regresa los renglones para mostrarlos en una tabla
+    //Regresa los renglones de la cesta
     public ArrayList<ItemCesta> getItems() {
         return items;
     }

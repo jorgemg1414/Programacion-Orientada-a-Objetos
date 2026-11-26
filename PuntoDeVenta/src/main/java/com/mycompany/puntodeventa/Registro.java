@@ -10,25 +10,22 @@ import javax.swing.*;
  * @author jorge
  */
 
-/*Ventana para que un cliente nuevo se registre.
- * Se abre con el boton Registrar del inicio de sesion. Al guardar se crea un Cliente,
- * se agrega a PuntoDeVenta.listaUsuarios y ya puede iniciar sesion.
- * El diseño esta en Registro.form (hecho con la paleta de NetBeans). Con ese archivo NetBeans
- * genera solo initComponents() y la lista de variables del final, por eso no se editan a mano.
+/*Ventana para registrar un cliente nuevo.
+ * Hecha con la paleta de NetBeans (Registro.form).
  *
- * Componentes que se usan en el codigo:
- *   txtUsuario    -> usuario (id) con el que va a iniciar sesion
- *   txtContraseña -> contraseña (JPasswordField)
+ * Componentes:
+ *   txtUsuario    -> usuario (id) para iniciar sesion
+ *   txtContraseña -> contraseña
  *   txtNombre     -> nombre de la persona
- *   btnGuardar    -> valida los datos y guarda al usuario
- *   btnRegresar   -> cierra esta ventana sin guardar
+ *   btnGuardar    -> guarda al cliente
+ *   btnRegresar   -> cierra sin guardar
  */
 public class Registro extends javax.swing.JFrame {
 
     /**
      * Creates new form Registro
      */
-    //Constructor: initComponents() crea y acomoda los componentes que se dibujaron en el .form
+    //Constructor
     public Registro() {
         initComponents();
         //Al presionar Enter se oprime el boton Guardar
@@ -125,7 +122,7 @@ public class Registro extends javax.swing.JFrame {
         setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
-    //Boton Guardar: revisa que los datos esten completos y que el usuario no exista, y lo guarda
+    //Boton Guardar: valida los datos y guarda al cliente
     private void btnGuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuardarActionPerformed
         String id = txtUsuario.getText().trim();
         String contraseña = new String(txtContraseña.getPassword());
@@ -136,7 +133,7 @@ public class Registro extends javax.swing.JFrame {
             return;
         }
 
-        //El usuario no se puede repetir porque con el se inicia sesion
+        //El usuario no se puede repetir
         for (int i = 0; i < PuntoDeVenta.listaUsuarios.size(); i++) {
             Usuario contenedor = PuntoDeVenta.listaUsuarios.get(i);
 
@@ -146,13 +143,13 @@ public class Registro extends javax.swing.JFrame {
             }
         }
 
-        //Los que se registran siempre son clientes; el administrador ya viene en los datos de ejemplo
+        //Los que se registran siempre son clientes
         PuntoDeVenta.listaUsuarios.add(new Cliente(id, contraseña, nombre));
         JOptionPane.showMessageDialog(this, "Registro exitoso, ya puedes iniciar sesión");
-        this.dispose(); //Se cierra el registro y se queda la ventana de inicio de sesion
+        this.dispose(); //Se cierra el registro
     }//GEN-LAST:event_btnGuardarActionPerformed
 
-    //Boton Regresar: cierra el registro sin guardar nada
+    //Boton Regresar: cierra sin guardar
     private void btnRegresarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegresarActionPerformed
         this.dispose();
     }//GEN-LAST:event_btnRegresarActionPerformed
