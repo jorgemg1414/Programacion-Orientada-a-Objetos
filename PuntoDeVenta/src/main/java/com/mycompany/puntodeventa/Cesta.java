@@ -4,7 +4,7 @@
  */
 package com.mycompany.puntodeventa;
 
-import java.util.ArrayList;
+import java.util.*;
 
 /**
  *

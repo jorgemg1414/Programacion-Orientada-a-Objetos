@@ -4,9 +4,8 @@
  */
 package com.mycompany.puntodeventa;
 
-import javax.swing.JOptionPane;
-import javax.swing.ListSelectionModel;
-import javax.swing.table.DefaultTableModel;
+import javax.swing.*;
+import javax.swing.table.*;
 
 /**
  *

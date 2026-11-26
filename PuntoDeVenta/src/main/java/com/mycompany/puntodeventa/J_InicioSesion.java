@@ -4,7 +4,7 @@
  */
 package com.mycompany.puntodeventa;
 
-import javax.swing.JOptionPane;
+import javax.swing.*;
 
 /**
  *
