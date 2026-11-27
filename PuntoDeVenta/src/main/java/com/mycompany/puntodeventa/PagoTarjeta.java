@@ -32,7 +32,8 @@ public class PagoTarjeta extends Pago {
     //Revisa los datos de la tarjeta
     @Override
     public boolean realizarPago() {
-        if (numeroTarjeta.length() != 16) {
+        //matches: \\d{16} = exactamente 16 numeros, sin letras ni espacios
+        if (!numeroTarjeta.matches("\\d{16}")) {
             mensaje = "El número de tarjeta debe tener 16 dígitos";
             return false;
         }
@@ -42,7 +43,8 @@ public class PagoTarjeta extends Pago {
             return false;
         }
 
-        if (cvv.length() != 3) {
+        //Exactamente 3 numeros
+        if (!cvv.matches("\\d{3}")) {
             mensaje = "El CVV debe tener 3 dígitos";
             return false;
         }

@@ -27,8 +27,8 @@ public class PagoPayPal extends Pago {
     //Revisa el correo
     @Override
     public boolean realizarPago() {
-        //El correo debe tener @ y punto
-        if (!correo.contains("@") || !correo.contains(".")) {
+        //Texto, luego @, luego el dominio y al final un punto con minimo 2 letras (.com, .mx)
+        if (!correo.matches("^[\\w.-]+@[\\w.-]+\\.[a-zA-Z]{2,}$")) {
             mensaje = "Escribe un correo válido, por ejemplo nombre@correo.com";
             return false;
         }
