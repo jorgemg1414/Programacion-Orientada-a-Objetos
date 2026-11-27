@@ -6,7 +6,10 @@ package com.mycompany.puntodeventa;
 
 /**
  *
- * @author jorge
+ * @author Jorge Martin Gomez
+ * @author Oscar Jesus Martin Valencia
+ * @author Edgar Froylan Gallegos Ortiz
+ * @author Roberto Gonzalez Vazquez
  */
 
 //Clase hija de Usuario: el cliente compra y tiene su propia cesta

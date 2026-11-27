@@ -6,7 +6,10 @@ package com.mycompany.puntodeventa;
 
 /**
  *
- * @author jorge
+ * @author Jorge Martin Gomez
+ * @author Oscar Jesus Martin Valencia
+ * @author Edgar Froylan Gallegos Ortiz
+ * @author Roberto Gonzalez Vazquez
  */
 
 //Pago con PayPal, hija de Pago

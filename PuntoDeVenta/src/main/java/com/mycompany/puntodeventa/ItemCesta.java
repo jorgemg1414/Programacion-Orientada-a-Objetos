@@ -6,7 +6,10 @@ package com.mycompany.puntodeventa;
 
 /**
  *
- * @author jorge
+ * @author Jorge Martin Gomez
+ * @author Oscar Jesus Martin Valencia
+ * @author Edgar Froylan Gallegos Ortiz
+ * @author Roberto Gonzalez Vazquez
  */
 
 //Un renglon de la cesta: un producto y cuantas piezas lleva

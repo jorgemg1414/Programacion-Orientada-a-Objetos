@@ -9,7 +9,10 @@ import java.time.format.*;
 
 /**
  *
- * @author jorge
+ * @author Jorge Martin Gomez
+ * @author Oscar Jesus Martin Valencia
+ * @author Edgar Froylan Gallegos Ortiz
+ * @author Roberto Gonzalez Vazquez
  */
 
 //Una venta ya pagada (se usa en el reporte de ventas)

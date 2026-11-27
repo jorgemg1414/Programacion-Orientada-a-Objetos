@@ -7,7 +7,10 @@ import javax.swing.*;
 
 /**
  *
- * @author jorge
+ * @author Jorge Martin Gomez
+ * @author Oscar Jesus Martin Valencia
+ * @author Edgar Froylan Gallegos Ortiz
+ * @author Roberto Gonzalez Vazquez
  */
 
 /*Ventana para registrar un cliente nuevo.

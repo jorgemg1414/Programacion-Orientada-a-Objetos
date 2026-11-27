@@ -8,7 +8,10 @@ import java.util.*;
 
 /**
  *
- * @author jorge
+ * @author Jorge Martin Gomez
+ * @author Oscar Jesus Martin Valencia
+ * @author Edgar Froylan Gallegos Ortiz
+ * @author Roberto Gonzalez Vazquez
  */
 
 //Clase principal: tiene el main y las listas con los datos del programa

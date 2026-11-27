@@ -8,7 +8,10 @@ import javax.swing.*;
 
 /**
  *
- * @author jorge
+ * @author Jorge Martin Gomez
+ * @author Oscar Jesus Martin Valencia
+ * @author Edgar Froylan Gallegos Ortiz
+ * @author Roberto Gonzalez Vazquez
  */
 
 /*Ventana de inicio de sesion, es la primera que se abre.

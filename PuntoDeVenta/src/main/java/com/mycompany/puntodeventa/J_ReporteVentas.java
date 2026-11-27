@@ -8,7 +8,10 @@ import javax.swing.table.*;
 
 /**
  *
- * @author jorge
+ * @author Jorge Martin Gomez
+ * @author Oscar Jesus Martin Valencia
+ * @author Edgar Froylan Gallegos Ortiz
+ * @author Roberto Gonzalez Vazquez
  */
 
 /*Ventana del reporte de ventas (JDialog modal), la abre el administrador.

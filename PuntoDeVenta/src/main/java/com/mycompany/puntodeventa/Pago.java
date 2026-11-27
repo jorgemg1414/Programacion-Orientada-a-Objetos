@@ -6,7 +6,10 @@ package com.mycompany.puntodeventa;
 
 /**
  *
- * @author jorge
+ * @author Jorge Martin Gomez
+ * @author Oscar Jesus Martin Valencia
+ * @author Edgar Froylan Gallegos Ortiz
+ * @author Roberto Gonzalez Vazquez
  */
 
 //Clase padre (abstracta) de las formas de pago

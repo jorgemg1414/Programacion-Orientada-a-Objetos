@@ -11,7 +11,10 @@ import java.awt.event.*;
 
 /**
  *
- * @author jorge
+ * @author Jorge Martin Gomez
+ * @author Oscar Jesus Martin Valencia
+ * @author Edgar Froylan Gallegos Ortiz
+ * @author Roberto Gonzalez Vazquez
  */
 
 /*Ventana de la tienda: menu fijo a la izquierda y productos o cesta a la derecha.

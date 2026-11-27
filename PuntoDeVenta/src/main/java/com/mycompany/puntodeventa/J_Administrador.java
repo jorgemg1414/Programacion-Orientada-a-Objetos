@@ -9,7 +9,10 @@ import javax.swing.table.*;
 
 /**
  *
- * @author jorge
+ * @author Jorge Martin Gomez
+ * @author Oscar Jesus Martin Valencia
+ * @author Edgar Froylan Gallegos Ortiz
+ * @author Roberto Gonzalez Vazquez
  */
 
 /*Ventana del administrador: alta de productos, inventario, resurtir y eliminar.
